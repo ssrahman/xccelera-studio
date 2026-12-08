@@ -1,0 +1,29 @@
+{
+  "name": "xccelera-studio",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Xccelera Studio Phase 4 interactive prototype",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "preview:build": "node scripts/build-preview.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "0.28.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5"
+  }
+}

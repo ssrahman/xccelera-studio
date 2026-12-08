@@ -1,0 +1,326 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Activate.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "platform",
+   "title": "Install and activate",
+   "w": 1440,
+   "x": 3120,
+   "y": 0
+  },
+  "Agents.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "platform",
+   "title": "Agents: registry and configuration",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Artifacts.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "platform",
+   "title": "Artifacts and knowledge",
+   "w": 1440,
+   "x": 3120,
+   "y": 1200
+  },
+  "Attention.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "shell",
+   "title": "My Attention",
+   "w": 1440,
+   "x": 3120,
+   "y": 0
+  },
+  "Components.dc.html": {
+   "expand": "fill",
+   "h": 2180,
+   "page": "system",
+   "title": "Components and states",
+   "w": 1440,
+   "x": 1560,
+   "y": 0
+  },
+  "Execution.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "platform",
+   "title": "Cloud and local execution",
+   "w": 1440,
+   "x": 1560,
+   "y": 2400
+  },
+  "Foundations.dc.html": {
+   "expand": "fill",
+   "h": 2120,
+   "page": "system",
+   "title": "Foundations: type, colour, space, shape",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Governance.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "platform",
+   "title": "Team, permissions, budgets",
+   "w": 1440,
+   "x": 3120,
+   "y": 2400
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "shell",
+   "title": "Home",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Marketplace.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "platform",
+   "title": "Capabilities: catalog and factory detail",
+   "w": 1440,
+   "x": 1560,
+   "y": 0
+  },
+  "Overview.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "shell",
+   "title": "Project overview (Scenario C)",
+   "w": 1440,
+   "x": 1560,
+   "y": 1200
+  },
+  "Palette.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "shell",
+   "title": "Command palette: Ask or jump",
+   "w": 1440,
+   "x": 1560,
+   "y": 0
+  },
+  "ProjectNew.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "shell",
+   "title": "New project: conversational composition",
+   "w": 1440,
+   "x": 0,
+   "y": 1200
+  },
+  "Resources.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "platform",
+   "title": "Resources and integrations",
+   "w": 1440,
+   "x": 0,
+   "y": 2400
+  },
+  "Responsive.dc.html": {
+   "h": 1000,
+   "is_interactive": true,
+   "page": "scenarios",
+   "title": "Phone: Attention and approval",
+   "w": 1000,
+   "x": 1560,
+   "y": 0
+  },
+  "Scenarios.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "scenarios",
+   "title": "Three compositions and the negative test",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Work.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "platform",
+   "title": "Universal work",
+   "w": 1440,
+   "x": 0,
+   "y": 1200
+  },
+  "WorkbenchExpress.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "workbench",
+   "title": "Workbench 1: Express",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "WorkbenchPlan.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "workbench",
+   "title": "Workbench 2: Plan and partial approval",
+   "w": 1440,
+   "x": 1560,
+   "y": 0
+  },
+  "WorkbenchReview.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "workbench",
+   "title": "Workbench 4: Review, Deliver, Learn",
+   "w": 1440,
+   "x": 1560,
+   "y": 1200
+  },
+  "WorkbenchRun.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "workbench",
+   "title": "Workbench 3: Run with an approval",
+   "w": 1440,
+   "x": 0,
+   "y": 1200
+  },
+  "Workflows.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "platform",
+   "title": "Workflow orchestration",
+   "w": 1440,
+   "x": 1560,
+   "y": 1200
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-08T12:20:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "shell",
+  "view": "canvas"
+ },
+ "notes": {
+  "t-pf": {
+   "kind": "title1",
+   "maxW": 4560,
+   "page": "platform",
+   "text": "Platform surfaces",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "t-sc": {
+   "kind": "title1",
+   "maxW": 2560,
+   "page": "scenarios",
+   "text": "Scenarios and responsive",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "t-shell": {
+   "kind": "title1",
+   "maxW": 4560,
+   "page": "shell",
+   "text": "Shell, Home, Attention, projects",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "t-system": {
+   "kind": "title1",
+   "maxW": 3000,
+   "page": "system",
+   "text": "Design system: Signal on Ground",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "t-wb": {
+   "kind": "title1",
+   "maxW": 3000,
+   "page": "workbench",
+   "text": "AI Workbench: one objective through its stages",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  }
+ },
+ "order": [
+  "Foundations.dc.html",
+  "Components.dc.html",
+  "Main.dc.html",
+  "Palette.dc.html",
+  "Attention.dc.html",
+  "ProjectNew.dc.html",
+  "Overview.dc.html",
+  "WorkbenchExpress.dc.html",
+  "WorkbenchPlan.dc.html",
+  "WorkbenchRun.dc.html",
+  "WorkbenchReview.dc.html",
+  "Agents.dc.html",
+  "Marketplace.dc.html",
+  "Activate.dc.html",
+  "Work.dc.html",
+  "Workflows.dc.html",
+  "Artifacts.dc.html",
+  "Resources.dc.html",
+  "Execution.dc.html",
+  "Governance.dc.html",
+  "Scenarios.dc.html",
+  "Responsive.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "shell",
+   "name": "Shell, Home, Attention"
+  },
+  {
+   "id": "workbench",
+   "name": "AI Workbench"
+  },
+  {
+   "id": "platform",
+   "name": "Platform surfaces"
+  },
+  {
+   "id": "scenarios",
+   "name": "Scenarios and responsive"
+  },
+  {
+   "id": "system",
+   "name": "Design system"
+  }
+ ],
+ "title": "Xccelera Studio: Phase 3 Screens and Design System"
+}

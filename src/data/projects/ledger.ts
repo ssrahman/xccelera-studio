@@ -1,0 +1,202 @@
+import type { Project } from "../types";
+import { ag, local, person, step } from "../build";
+
+/** Scenario A: Software Factory only (Phase 3 Section 9.2). */
+export const ledger: Project = {
+  id: "ledger",
+  code: "LA",
+  name: "Ledger API v2",
+  workspaceId: "product",
+  ownerId: "ks",
+  purpose: "Idempotent writes and p95 reads under 50 ms for the payments ledger",
+  since: "4 September",
+  budget: { spent: 3320, reserved: 240, limit: 4000, envelope: "Product envelope" },
+  composition: 12,
+  history: [
+    { version: 12, text: "API style reviewer bound with read grants", by: "Kenji Sato", when: "2 days ago" },
+    { version: 11, text: "Software Factory upgraded 3.1.4 to 3.2.0 (no new access)", by: "Kenji Sato", when: "18 Nov" },
+    { version: 10, text: "Bound deploy target ledger-prod", by: "Kenji Sato", when: "2 Nov" },
+    { version: 1, text: "Project created with Core Kit and Software Factory", by: "Kenji Sato", when: "4 Sep" },
+  ],
+  capabilities: [
+    { capId: "core", status: "active", version: "native", activatedAt: "4 Sep", granted: ["core.read", "core.write"] },
+    { capId: "software", status: "active", version: "3.2.0", activatedAt: "4 Sep", granted: ["sw.read-repos", "sw.branches", "sw.sandbox", "sw.local", "sw.staging", "sw.prod", "sw.merge"] },
+  ],
+  resources: [
+    { id: "r1", kind: "repository", name: "ledger-api", via: "GitHub", access: "branches and pull requests", meta: "Go, 1,204 tests" },
+    { id: "r2", kind: "repository", name: "ledger-client", via: "GitHub", access: "branches and pull requests", meta: "TypeScript" },
+    { id: "r3", kind: "repository", name: "ledger-migrations", via: "GitHub", access: "read only", meta: "SQL" },
+    { id: "r4", kind: "deploy-target", name: "ledger-prod, eu-west", via: "Deploy connector", access: "deploy with approval", meta: "production" },
+    { id: "r5", kind: "environment", name: "Kenji's MacBook (companion)", via: "Local companion", access: "allowed folders", meta: "~/code/ledger-api" },
+  ],
+  memberIds: ["ks", "lf", "tr"],
+  agentIds: ["ar", "dv", "qa", "sc", "ra", "as"],
+  objectives: [
+    {
+      id: "o1",
+      code: "O-1",
+      title: "Idempotent ledger writes with p95 reads under 50 ms",
+      stage: "run",
+      reached: "run",
+      status: "Run, 9 of 12 steps",
+      accountableId: "ks",
+      criteria: [
+        { id: "c1", text: "Retries never double-post", kind: "measurable", state: "open", measure: "property test, 10k retries" },
+        { id: "c2", text: "p95 read under 50 ms holds", kind: "measurable", state: "open", measure: "p95 41 ms in staging" },
+      ],
+      context: [
+        { id: "x1", label: "ADR-012 Ledger write path", meta: "accepted", capId: "software", included: true },
+        { id: "x2", label: "ledger-api", meta: "repo", capId: "software", included: true },
+        { id: "x3", label: "Load test, 1 Dec", meta: "report", capId: "software", included: true },
+        { id: "x4", label: "Decision log", meta: "8", included: true },
+      ],
+      planVersions: [
+        { version: 1, summary: "8 steps, est. $1,600 to $2,100" },
+        { version: 2, summary: "12 steps, 3 phases, est. $3,400 to $4,000", diffNote: "Added idempotency after the incident review", criticNote: "Plan critic: no gaps" },
+      ],
+      phases: ["Read path", "Idempotent writes", "Release"],
+      steps: [
+        step({ id: "s1", n: 1, phase: 0, title: "ADR-013 Read replicas for ledger queries", workType: "software.adr", capId: "software", assignee: ag("ar"), estimate: [12, 18], status: "done", spent: 16, progress: 100 }),
+        step({ id: "s2", n: 2, phase: 0, title: "Route reads to replicas", workType: "software.change", capId: "software", assignee: ag("dv"), evaluators: ["sc"], estimate: [180, 240], status: "done", spent: 212, progress: 100, dependsOn: ["s1"] }),
+        step({ id: "s3", n: 3, phase: 0, title: "Load test p95 reads", workType: "software.test_report", capId: "software", assignee: ag("qa"), estimate: [30, 40], status: "done", spent: 34, progress: 100, dependsOn: ["s2"] }),
+        step({
+          id: "s4", n: 4, phase: 0, title: "Deploy ledger-api 2.4.0 to production", workType: "software.release", capId: "software", assignee: ag("ra"), estimate: [3, 4], status: "waiting", spent: 0, dependsOn: ["s3"],
+          approval: "production deploy, a project maintainer", progress: 40,
+          script: ["tool|Deployed 2.4.0 to production at the approved rollout", "tool|Watching error rate and p95 for 15 minutes", "note|p95 41 ms, 0 errors; rollout holds"],
+          activity: [
+            { t: "09:40", kind: "tool", text: "Staged 2.4.0; staging soak 24 hours, 0 errors" },
+            { t: "09:52", kind: "approval", text: "Asked for approval: production deploy (P-02)" },
+          ],
+        }),
+        step({ id: "s5", n: 5, phase: 1, title: "ADR-014 Idempotency strategy", workType: "software.adr", capId: "software", assignee: ag("ar"), estimate: [12, 18], status: "done", spent: 12.4, progress: 100 }),
+        step({
+          id: "s6", n: 6, phase: 1, title: "Idempotency keys on POST /entries", workType: "software.change", capId: "software", assignee: ag("dv"), assigneeNote: "Developer team, 3", evaluators: ["sc", "as"],
+          estimate: [120, 160], status: "running", spent: 31, progress: 45, dependsOn: ["s5"], location: local("Kenji's MacBook"), produces: "l3",
+          activity: [
+            { t: "10:31", kind: "context", text: "Context pack built: ADR-014, ledger-api, load test 1 Dec" },
+            { t: "10:32", kind: "move", text: "Placed on Kenji's MacBook: integration tests need the local Postgres fixture" },
+            { t: "10:40", kind: "tool", text: "OpenCode: added idempotency_keys table and migration" },
+          ],
+          script: [
+            "tool|OpenCode: wrapped POST /entries in a key check",
+            "tool|OpenCode: ran 1,204 tests, 1,204 passed",
+            "tool|OpenCode: property test, 10,000 retries, 0 double posts",
+            "artifact|Change to ledger-api, 9 files; pull request opened",
+          ],
+        }),
+        step({
+          id: "s7", n: 7, phase: 1, title: "Regression suite for retries", workType: "software.test_report", capId: "software", assignee: ag("qa"), estimate: [20, 30], status: "running", spent: 4.1, progress: 30, dependsOn: ["s5"],
+          activity: [{ t: "10:44", kind: "sandbox", text: "Lease granted in cloud sandbox sbx-31a · eu-1" }],
+          script: ["tool|Wrote 14 retry scenarios", "tool|Ran the suite against the branch: 14 of 14 pass", "artifact|Test report v13 saved"],
+        }),
+        step({
+          id: "s8", n: 8, phase: 1, title: "Security review of the key store", workType: "software.review", capId: "software", assignee: ag("sc"), estimate: [3, 5], status: "approved", dependsOn: ["s6"],
+          script: ["read|Read the 9 changed files and ADR-014", "critic|1 medium finding: keys are not scoped per tenant"],
+        }),
+        step({ id: "s9", n: 9, phase: 2, title: "Release 2.5.0 to 10% of traffic", workType: "software.release", capId: "software", assignee: ag("ra"), estimate: [3, 5], dependsOn: ["s6", "s7", "s8"], approval: "production deploy", script: ["tool|Released 2.5.0 to 10%"] }),
+      ],
+      conversation: [
+        { id: "m1", from: person("ks"), at: "Mon", text: "Make POST /entries idempotent. Retries from the payments service double-post about twice a week.", meta: "new objective · confidence high" },
+        { id: "m2", from: { kind: "workbench" }, at: "Mon", text: "Proposed two criteria: retries never double-post, and p95 under 50 ms still holds. Software Factory's \"Design an endpoint change\" playbook fits.", refs: ["Plan v2"] },
+        { id: "m3", from: person("ks"), at: "Mon", text: "Run the implementation on my MacBook. The integration tests need the local Postgres fixture.", meta: "plan edit · step 6 location" },
+        { id: "m4", from: { kind: "workbench" }, at: "10:32", text: "Step 6 is running locally through OpenCode on Kenji's MacBook. Steps 4 and 9 will ask for a production deploy approval." },
+      ],
+      findings: [],
+      pendingFindings: [
+        {
+          id: "F-12", severity: "medium", title: "Idempotency keys are not scoped per tenant", evaluator: ag("sc"), independence: "clean context · other model family than the author",
+          where: "store/keys.go line 42", evidence: "The unique index covers (key) only, so two tenants can collide on the same key.", remediation: "Index on (tenant_id, key) and include tenant_id in the lookup.", status: "open", blocking: true, artifactId: "l3",
+        },
+      ],
+      deliverableIds: ["l1", "l3", "l2"],
+      proposals: [],
+      pendingProposals: [{ id: "p1", kind: "decision", text: "Idempotency keys are scoped per tenant.", source: "From finding F-12", status: "proposed" }],
+      budget: 4000,
+      gate: "Tests pass, no high security findings, ADR for API changes",
+    },
+  ],
+  workItems: [
+    { id: "w201", code: "W-201", title: "Idempotency keys on POST /entries", objectiveId: "o1", status: "in_progress", assignee: ag("dv"), type: "software.change", capId: "software", location: "local", cost: "$31", criteria: [{ text: "Retries never double-post", met: false }, { text: "1,204 tests pass", met: true }], source: "Plan v2, step 6", dependsOn: ["w204"], runIds: ["R-405"], produced: [], people: [{ ref: ag("dv"), role: "assignee" }, { ref: ag("sc"), role: "reviewer" }, { ref: person("ks"), role: "sponsor" }] },
+    { id: "w202", code: "W-202", title: "Regression suite for retries", objectiveId: "o1", status: "in_progress", assignee: ag("qa"), type: "software.test_report", capId: "software", location: "cloud", cost: "$4", criteria: [{ text: "14 retry scenarios", met: false }], source: "Plan v2, step 7", dependsOn: [], runIds: ["R-410"], produced: [], people: [{ ref: ag("qa"), role: "assignee" }] },
+    { id: "w203", code: "W-203", title: "Deploy ledger-api 2.4.0 to production", objectiveId: "o1", status: "waiting", substate: "approval", assignee: ag("ra"), type: "software.release", capId: "software", location: "cloud", cost: "$3", criteria: [{ text: "Staging soak 24 hours clean", met: true }], source: "Plan v2, step 4", dependsOn: [], runIds: ["R-399"], produced: [], people: [{ ref: ag("ra"), role: "assignee" }, { ref: person("ks"), role: "approver" }] },
+    { id: "w204", code: "W-204", title: "ADR-014 Idempotency strategy", objectiveId: "o1", status: "done", assignee: ag("ar"), type: "software.adr", capId: "software", location: "cloud", cost: "$12", criteria: [{ text: "Options and reversal cost stated", met: true }], source: "Plan v2, step 5", dependsOn: [], runIds: ["R-402"], produced: ["l1"], people: [{ ref: ag("ar"), role: "assignee" }] },
+    { id: "w205", code: "W-205", title: "Route reads to replicas", objectiveId: "o1", status: "done", assignee: ag("dv"), type: "software.change", capId: "software", location: "cloud", cost: "$212", criteria: [{ text: "p95 under 50 ms", met: true }], source: "Plan v2, step 2", dependsOn: [], runIds: [], produced: [], people: [{ ref: ag("dv"), role: "assignee" }] },
+    { id: "w206", code: "W-206", title: "Token storage in the ledger client", status: "in_review", substate: "disputed", assignee: ag("dv"), type: "software.change", capId: "software", location: "cloud", cost: "$8", criteria: [{ text: "Tokens never in local storage", met: false }], source: "Finding by the security critic", sourceRef: "F-9", dependsOn: [], runIds: [], produced: [], people: [{ ref: ag("dv"), role: "author" }, { ref: ag("sc"), role: "critic" }, { ref: person("ks"), role: "decides" }] },
+    { id: "w207", code: "W-207", title: "Bump 4 dependencies", status: "waiting", substate: "approval", assignee: ag("dv"), type: "software.change", capId: "software", location: "cloud", cost: "$1", criteria: [{ text: "Tests pass", met: true }], source: "Workflow: dependency updates", dependsOn: [], runIds: [], produced: [], people: [{ ref: ag("dv"), role: "assignee" }] },
+  ],
+  artifacts: [
+    {
+      id: "l1", title: "ADR-014 Idempotency strategy", type: "software.adr", capId: "software", status: "accepted", version: 2, objectiveId: "o1", findingsOpen: 0, updated: "3 Dec",
+      versions: [{ v: 2, status: "accepted", date: "3 Dec", by: ag("ar") }, { v: 1, status: "changes requested", date: "2 Dec", by: ag("ar") }],
+      relations: [{ kind: "informs", targetId: "l3", label: "Idempotency keys change" }, { kind: "supersedes", label: "ADR-012 section 4" }],
+      provenance: [{ who: ag("ar"), text: "Architect wrote v2", run: "R-402" }, { who: person("ks"), text: "Kenji accepted v2" }],
+      ai: "Drafted by AI, accepted by a person.",
+      body: { kind: "adr", status: "Accepted", context: "The payments service retries POST /entries on timeout. Without a key, a retry after a slow commit double-posts. This happened 9 times in November.", decision: "Clients send an Idempotency-Key header. The server stores the key with the response for 24 hours and replays the stored response on a repeat.", consequences: ["One extra index lookup per write, about 0.4 ms", "Keys expire after 24 hours; a retry after that is a new request", "Reversible: drop the check and the table"] },
+    },
+    {
+      id: "l2", title: "Test report v12", type: "software.test_report", capId: "software", status: "accepted", version: 12, objectiveId: "o1", findingsOpen: 0, updated: "today",
+      versions: [{ v: 12, status: "accepted", date: "today", by: ag("qa") }],
+      relations: [{ kind: "tests", label: "ledger-api 2.4.0" }],
+      provenance: [{ who: ag("qa"), text: "QA agent ran 412 tests in a cloud sandbox" }],
+      ai: "Generated by AI from test output.",
+      body: { kind: "table", columns: ["Suite", "Passed", "Failed", "p95"], rows: [["unit", "1,204", "0", "n/a"], ["integration", "212", "0", "n/a"], ["load, reads", "n/a", "0", "41 ms"], ["load, writes", "n/a", "0", "63 ms"]] },
+    },
+    {
+      id: "l3", title: "Idempotency keys change", type: "software.change", capId: "software", status: "draft", version: 1, objectiveId: "o1", findingsOpen: 0, updated: "running",
+      versions: [{ v: 1, status: "draft", date: "running", by: ag("dv") }],
+      relations: [{ kind: "implements", targetId: "l1", label: "ADR-014" }],
+      provenance: [{ who: ag("dv"), text: "Developer team, on Kenji's MacBook through OpenCode", run: "R-405" }],
+      ai: "Being written by AI through OpenCode.",
+      body: {
+        kind: "diff",
+        files: [
+          { path: "store/keys.go", add: 54, del: 0, lines: [{ t: "+", s: "func (s *Store) Seen(ctx context.Context, key string) (*Response, bool, error) {" }, { t: "+", s: "    row := s.db.QueryRow(ctx, `SELECT body FROM idempotency_keys WHERE key = $1`, key)" }] },
+          { path: "migrations/0042_idempotency_keys.sql", add: 9, del: 0, lines: [{ t: "+", s: "CREATE UNIQUE INDEX idempotency_keys_key ON idempotency_keys (key);" }] },
+        ],
+      },
+    },
+  ],
+  decisions: [
+    { id: "D-8", text: "Use read replicas for ledger queries", by: "Kenji Sato", note: "ADR-013", date: "20 Nov" },
+    { id: "D-9", text: "Keys expire after 24 hours", by: "Kenji Sato", note: "ADR-014", date: "3 Dec" },
+  ],
+  knowledge: [{ id: "k1", text: "Payments service retries POST /entries after 3 seconds.", source: "Incident review, 28 Nov", acceptedBy: "Kenji Sato" }],
+  workflows: [
+    {
+      id: "wf1", name: "Pull request opened, run critics", trigger: "Webhook from GitHub", triggerKind: "webhook", status: "idle", capId: "software", version: 3, budget: "$8 per run", principal: "Runs as workflow principal, sponsor KS",
+      definition: "id: pr-critics\nversion: 3\ntrigger:\n  webhook: github.pull_request.opened\nsteps:\n  - evaluate: security-critic\n  - evaluate: api-style-reviewer\n  - evaluate: test-suite\n  - gate: { max_severity: medium }",
+      steps: [
+        { id: "ws1", kind: "wait_event", text: "Pull request opened in ledger-api or ledger-client", state: "done" },
+        { id: "ws2", kind: "evaluate", text: "Security critic reviews the diff", who: ag("sc"), state: "done", meta: "1 finding" },
+        { id: "ws3", kind: "evaluate", text: "API style reviewer checks the change", who: ag("as"), state: "done", meta: "0 findings" },
+        { id: "ws4", kind: "evaluate", text: "Test suite runs in a cloud sandbox", state: "done", meta: "1,204 passed" },
+      ],
+      runs: [{ id: "WR-52", state: "completed", note: "fix/token-storage", cost: "$2.80" }],
+    },
+    {
+      id: "wf2", name: "Dependency updates", trigger: "Schedule Fridays 06:00", triggerKind: "schedule", status: "waiting", capId: "software", version: 2, budget: "$4 per run", principal: "Runs as workflow principal, sponsor KS",
+      definition: "id: dep-updates\nversion: 2\ntrigger:\n  schedule: \"0 6 * * FRI\"\nsteps:\n  - agent_task: software.change\n    assignee: developer-team\n  - evaluate: test-suite\n  - approval: maintainer  # batchable: reversible, internal, low cost",
+      steps: [
+        { id: "ws1", kind: "schedule", text: "Fridays at 06:00", state: "done" },
+        { id: "ws2", kind: "agent_task", text: "Developer team bumps 4 dependencies", who: ag("dv"), state: "done", meta: "$1.00" },
+        { id: "ws3", kind: "evaluate", text: "Test suite", state: "done", meta: "passed" },
+        { id: "ws4", kind: "approval", text: "A maintainer approves the batch", who: person("ks"), state: "waiting", meta: "waiting 3 h" },
+      ],
+      runs: [{ id: "WR-55", state: "waiting", note: "waiting for approval", cost: "$1.00" }],
+      currentRun: "WR-55",
+    },
+  ],
+  pinned: [{ label: "ADR-014 Idempotency", route: "p-ledger-artifacts-l1" }],
+  suggested: [{ label: "Quality: flaky tests", route: "p-ledger-x-software-quality", reason: "2 new since your last visit" }],
+  defaultLocation: "Cloud for tests; Developer team locally",
+  policyPreset: "Supervised preset, production deploys need a maintainer",
+  connectorIds: ["github", "slack"],
+  hiddenViews: [],
+  views: {
+    architecture: { columns: ["Record", "Status", "Date"], rows: [{ id: "1", cells: ["ADR-014 Idempotency strategy", "accepted", "3 Dec"], status: "ok", link: "l1" }, { id: "2", cells: ["ADR-013 Read replicas", "accepted", "20 Nov"], status: "ok" }, { id: "3", cells: ["ADR-012 Ledger write path", "partly superseded", "2 Sep"], status: "idle" }] },
+    repositories: { columns: ["Repository", "Access", "Default branch", "CI"], rows: [{ id: "1", cells: ["ledger-api", "branches and pull requests", "main", "1,204 tests passing"], status: "ok" }, { id: "2", cells: ["ledger-client", "branches and pull requests", "main", "2 flaky tests"], status: "wait" }, { id: "3", cells: ["ledger-migrations", "read only", "main", "no CI"], status: "idle" }] },
+    changes: { columns: ["Change", "Repository", "Author", "Status"], rows: [{ id: "1", cells: ["Idempotency keys", "ledger-api", "Developer team", "running locally"], status: "run", link: "l3" }, { id: "2", cells: ["Token storage in the client", "ledger-client", "Developer team", "disputed"], status: "crit" }, { id: "3", cells: ["Read replica routing", "ledger-api", "Developer team", "merged"], status: "ok" }, { id: "4", cells: ["Bump 4 dependencies", "ledger-api", "Developer team", "waiting for approval"], status: "wait" }] },
+    quality: { columns: ["Gate", "Result", "Blocks"], rows: [{ id: "1", cells: ["Tests pass", "1,204 of 1,204", "no"], status: "ok", link: "l2" }, { id: "2", cells: ["Flaky tests", "2 in ledger-client", "no"], status: "wait" }, { id: "3", cells: ["No high security findings", "1 dispute open", "release"], status: "crit" }, { id: "4", cells: ["ADR for API changes", "ADR-014 accepted", "no"], status: "ok" }] },
+    releases: { columns: ["Release", "Target", "Rollout", "Status"], rows: [{ id: "1", cells: ["2.4.0 read replicas", "ledger-prod", "waiting for approval", "staged"], status: "wait" }, { id: "2", cells: ["2.3.2", "ledger-prod", "100%", "live"], status: "ok" }] },
+  },
+};

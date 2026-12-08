@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone: Attention and approval</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}a{color:inherit;text-decoration:none}
+.t-dark{--bg:#0E0F11;--s1:#15171A;--s2:#1C1F23;--s3:#252930;--ln:rgba(255,255,255,.08);--ln2:rgba(255,255,255,.14);--tx:#ECEDEE;--tx2:#A3A8AF;--tx3:#7C828A;--ac:#C8F031;--aci:#C8F031;--onac:#111300;--acs:rgba(200,240,49,.12);--run:#5AB4FF;--wait:#F2B441;--crit:#FF6B6B;--ok:#46D39A;--sw:#7EA6F2;--rs:#E3A857;--ds:#E784B0;--sh:0 16px 48px rgba(0,0,0,.55)}
+.t-light{--bg:#F4F3EF;--s1:#FBFAF8;--s2:#FFFFFF;--s3:#ECEAE4;--ln:rgba(20,20,16,.09);--ln2:rgba(20,20,16,.16);--tx:#17181A;--tx2:#55595F;--tx3:#6C7177;--ac:#C8F031;--aci:#4A6400;--onac:#111300;--acs:rgba(124,160,0,.14);--run:#1F6FD1;--wait:#8F5A00;--crit:#D23B3B;--ok:#18774D;--sw:#3A63C4;--rs:#A86A1E;--ds:#B8467A;--sh:0 16px 48px rgba(20,20,16,.16)}
+.x{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}.x *{box-sizing:border-box}
+.se{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.005em}.mo{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+.lb{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3)}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ri{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--tx3);position:relative}.ri:hover{background:var(--s3);color:var(--tx)}.ri.on{background:var(--s3);color:var(--aci)}.ri .ic{width:18px;height:18px}
+.ni{display:flex;align-items:center;gap:9px;min-height:28px;padding:0 8px;border-radius:6px;color:var(--tx2)}.ni:hover{background:var(--s3);color:var(--tx)}.ni.on{background:var(--s3);color:var(--tx);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:6px;border:1px solid var(--ln2);background:var(--s2);color:var(--tx);font:500 12.5px 'Instrument Sans',sans-serif;cursor:pointer;white-space:nowrap}.btn:hover{background:var(--s3)}.btn.p{background:var(--ac);color:var(--onac);border-color:transparent}.btn.q{background:transparent;border-color:transparent;color:var(--tx2)}
+.ch{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 7px;border-radius:4px;background:var(--s3);color:var(--tx2);font-size:11.5px;white-space:nowrap}
+.pr{border:1px dashed var(--ln2)!important;background:transparent!important}.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.pn{background:var(--s1);border:1px solid var(--ln);border-radius:8px}.hr{height:1px;background:var(--ln)}
+.av{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:600 9.5px 'Instrument Sans',sans-serif;background:var(--s3);color:var(--tx);flex:none}
+.ag{width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font:500 9px 'JetBrains Mono',monospace;border:1px solid var(--ln2);color:var(--tx);background:var(--s2);flex:none}.ag.cr{border-style:dashed;background:transparent}.ag.tm{box-shadow:3px -3px 0 -1px var(--s1),3px -3px 0 0 var(--ln2)}
+.kb{font:500 10.5px 'JetBrains Mono',monospace;padding:1px 5px;border-radius:4px;border:1px solid var(--ln2);color:var(--tx3)}
+.bar{height:4px;border-radius:2px;background:var(--s3);overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.ip{height:32px;border-radius:6px;border:1px solid var(--ln2);background:var(--s2);color:var(--tx);padding:0 10px;font:13px 'Instrument Sans',sans-serif;width:100%}
+.tb{width:100%;border-collapse:collapse}.tb th{text-align:left;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--tx3);padding:8px 10px;border-bottom:1px solid var(--ln);font-weight:500}.tb td{padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:middle}.tb tr:hover td{background:var(--s3)}
+</style>
+</helmet>
+
+<div class="x t-{{theme}}" style="width:1000px;height:1000px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:var(--s3)">
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="width:390px;height:844px;border-radius:44px;border:10px solid #050506;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)">
+<div style="height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font:600 13px 'Instrument Sans'"><span>9:41</span><span style="width:110px;height:28px;border-radius:14px;background:#050506"></span><span class="mo" style="font-size:11px">5G</span></div>
+<div style="padding:8px 18px 10px;display:flex;align-items:center;gap:10px"><span style="color:var(--tx);display:flex"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="122 183 778 152" style="height:18px;width:auto;display:block" role="img" aria-label="Xccelera AI"><defs><linearGradient id="xlm-g1-ph" x1="494.97" y1="2881.21" x2="494.18" y2="2881.47" gradientTransform="translate(-101239.2 -326185.9) scale(205.1 113.3)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#002ad7"></stop><stop offset="1" stop-color="#5a8aff"></stop></linearGradient><linearGradient id="xlm-ga-ph" x1="822.92" y1="242.6" x2="792.47" y2="303.49" gradientTransform="matrix(1,0,0,1,0,0)" xlink:href="#xlm-g1-ph"></linearGradient><linearGradient id="xlm-gb-ph" x1="862.88" y1="260.44" x2="832.43" y2="321.33" gradientTransform="matrix(1,0,0,1,0,0)" xlink:href="#xlm-g1-ph"></linearGradient></defs><path fill="currentColor" fill-rule="evenodd" d="M144.2,325h48.68l22.93-29.54c-25.93,16.4-50.26,21.52-65.87,22.13l-5.73,7.41h0Z"></path><path fill="currentColor" fill-rule="evenodd" d="M245.96,256.57h0l-51.06-64.99h-9.7l43.21,55.11h-9.7l-48.32-61.99h-9.7l48.24,61.99h-9.79l-56.08-71.69h-9.7l63.84,81.57-12.79,17.55c12.61,3.53,31.22-1.94,61.46-17.55"></path><path fill="currentColor" fill-rule="evenodd" d="M224.27,292.37l26.1,32.54h48.68l-41.98-53c-5.82,4.06-11.82,8.29-18.34,12.17-4.85,3-9.79,5.64-14.55,8.2"></path><polygon fill="currentColor" points="249.23 253.04 296.32 191.58 247.99 191.58 224.89 221.91 249.23 253.04"></polygon><path fill="url(#xlm-g1-ph)" fill-rule="evenodd" d="M265.28,251.28c-.09,0-.26.18-.35.18-1.76,1.06-3.53,2.03-5.29,3h0c-1.76.97-3.53,1.94-5.29,2.91h-.09c-1.76.97-3.53,1.85-5.29,2.82-37.3,19.14-69.31,26.1-76.1,15.34-3.53-5.56.26-14.9,9.35-26.01-17.28,16.4-25.93,31.04-21.16,38.62,7.76,12.26,48.15,1.5,91.89-23.99-.18.09-.35.26-.53.35-1.41.88-2.73,1.76-4.14,2.56-45.94,28.04-89.68,40.39-97.8,27.51-3.53-5.56.26-14.9,9.35-26.01-17.28,16.4-25.93,31.04-21.16,38.62,8.11,12.87,51.94.53,97.8-27.51,6.44-3.97,12.61-8.02,18.43-12.08,1.41-.97,2.82-2.03,4.23-3,0,0,.18-.09.26-.18,2.82-2.03,5.47-4.06,8.02-6.08.09-.09.26-.18.35-.26,1.15-.88,2.2-1.76,3.35-2.65.18-.18.35-.35.62-.44,2.38-1.94,4.59-3.88,6.79-5.73.26-.26.53-.44.79-.71.79-.71,1.59-1.41,2.38-2.12.26-.26.53-.53.79-.79.97-.88,1.94-1.85,2.91-2.73,14.02-10.49,25.31-21.08,32.98-30.34-12.08,11.55-28.48,23.99-47.35,35.54-1.76,1.06-3.53,2.12-5.29,3.17h-.44Z"></path><path fill="currentColor" d="M300.11,276.94c2.47-4.59,6.26-8.38,10.93-10.93,4.94-2.65,10.49-3.88,16.05-3.79,7.76,0,14.2,2.03,19.4,6,5.2,3.97,8.64,9.61,10.23,16.93h-20.19c-1.68-4.67-4.94-6.97-9.88-6.97-3.26-.09-6.35,1.41-8.29,3.97-2.03,2.65-3.09,6.44-3.09,11.38s1.06,8.73,3.09,11.38c1.94,2.56,5.03,4.06,8.29,3.97,4.85,0,8.11-2.29,9.88-6.97h20.11c-1.59,7.14-5.03,12.7-10.32,16.75-5.2,4.06-11.64,6.08-19.31,6.08-5.56.09-11.11-1.15-16.05-3.7-4.67-2.56-8.47-6.35-10.93-10.93-2.73-5.11-4.06-10.85-3.88-16.58-.18-5.73,1.23-11.46,3.88-16.58h.09Z"></path><path fill="currentColor" d="M364.75,276.94c2.47-4.59,6.26-8.38,10.93-10.93,4.94-2.65,10.49-3.88,16.05-3.79,7.76,0,14.2,2.03,19.4,6,5.2,3.97,8.55,9.61,10.23,16.93h-20.11c-1.68-4.67-4.94-6.97-9.88-6.97-3.26-.09-6.35,1.41-8.29,3.97-2.03,2.65-3.09,6.44-3.09,11.38s1.06,8.73,3.09,11.38c1.94,2.56,5.03,4.06,8.29,3.97,4.85,0,8.11-2.29,9.88-6.97h20.11c-1.59,7.14-5.03,12.7-10.23,16.75-5.2,4.06-11.64,6.08-19.31,6.08-5.64.18-11.2-1.15-16.14-3.79-4.67-2.47-8.47-6.26-10.93-10.93-2.73-5.11-4.06-10.85-3.97-16.58-.18-5.73,1.23-11.46,3.97-16.58h0v.09Z"></path><path fill="currentColor" d="M487.06,298.02h-42.77c.26,3.79,1.5,6.7,3.7,8.73s5.03,3.09,8.02,3c4.67,0,7.94-1.94,9.88-5.91h20.11c-2.12,8.11-7.94,14.9-15.7,18.25-4.32,1.85-8.91,2.82-13.58,2.73-5.64.09-11.11-1.15-16.14-3.7-4.67-2.47-8.55-6.26-11.02-10.93-2.73-5.11-4.14-10.76-3.97-16.58-.18-5.73,1.23-11.46,3.88-16.58,2.47-4.59,6.35-8.38,11.02-10.93,10.14-5.03,22.05-5.11,32.19-.09,4.59,2.38,8.38,6.08,10.85,10.49,2.73,4.94,4.06,10.41,3.88,16.05,0,1.85-.09,3.62-.26,5.47h-.09ZM468.01,287.61c.09-2.91-1.06-5.73-3.35-7.67-2.29-1.94-5.29-2.91-8.29-2.82-2.91,0-5.73.88-8.02,2.73-2.29,2.03-3.7,4.76-4.06,7.76h23.72Z"></path><polygon fill="currentColor" points="514.04 243.25 514.04 323.94 495.08 323.94 495.08 243.25 514.04 243.25"></polygon><path fill="currentColor" d="M583.35,298.02h-42.77c.26,3.79,1.5,6.7,3.7,8.73,2.2,2.03,5.03,3.09,8.02,3c4.67,0,7.94-1.94,9.88-5.91h20.11c-.97,3.97-2.91,7.67-5.56,10.76-2.73,3.26-6.17,5.82-10.14,7.5-4.32,1.85-8.91,2.82-13.58,2.73-5.64.09-11.2-1.23-16.14-3.79-4.67-2.56-8.55-6.35-11.02-10.93-2.73-5.11-4.14-10.76-3.97-16.58-.18-5.73,1.23-11.46,3.88-16.58,2.47-4.59,6.35-8.38,11.02-10.93,10.14-5.03,22.05-5.11,32.19-.09,4.59,2.38,8.38,6.08,10.93,10.58,2.73,4.94,4.06,10.41,3.88,16.05,0,1.85-.09,3.62-.35,5.47h-.09ZM564.31,287.61c.09-2.91-1.06-5.73-3.35-7.67-2.29-1.94-5.29-2.91-8.29-2.82-2.91,0-5.73.88-8.02,2.73-2.29,2.03-3.7,4.76-4.06,7.76h23.72Z"></path><path fill="currentColor" d="M618.54,265.39c3.35-1.94,7.14-2.91,11.02-2.91v19.75h-5.2c-4.67,0-8.2.97-10.58,3s-3.53,5.47-3.53,10.49v28.22h-18.96v-60.85h18.87v10.14c2.12-3.26,4.94-5.91,8.29-7.85h.09Z"></path><path fill="currentColor" d="M636.35,276.94c2.2-4.5,5.56-8.2,9.79-10.93,4.14-2.56,8.91-3.88,13.84-3.79,3.97-.09,7.94.79,11.46,2.65,3.09,1.59,5.73,3.97,7.58,6.88v-8.64h18.87v60.85h-18.96v-8.64c-1.94,2.91-4.59,5.29-7.67,6.88-3.53,1.76-7.5,2.73-11.46,2.65-4.85,0-9.61-1.32-13.67-3.88-4.23-2.73-7.58-6.53-9.79-11.02-2.47-5.11-3.7-10.85-3.62-16.49-.09-5.73,1.15-11.29,3.62-16.49h0ZM674.98,282.5c-2.47-2.56-5.91-4.06-9.52-4.06s-7.05,1.41-9.61,3.97c-2.65,2.65-3.88,6.26-3.88,10.93s1.32,8.38,3.88,11.11c2.47,2.56,5.91,4.06,9.52,4.06s7.05-1.41,9.61-4.06c2.65-2.73,3.88-6.35,3.88-11.02s-1.32-8.29-3.88-11.02h0v.09Z"></path><path fill="url(#xlm-ga-ph)" d="M809.58,304.72h-40.48l-6.7,19.4h-21.43l36.51-101.76h23.72l36.51,101.76h-21.52l-6.7-19.4h.09ZM804.03,288.4l-14.73-42.5-14.73,42.5h29.45Z"></path><path fill="url(#xlm-gb-ph)" d="M866.65,222.44v101.68h-20.37v-101.68h20.37Z"></path></svg></span><span style="flex:1"></span><span class="av" style="width:28px;height:28px;background:var(--rs);color:#1A1200">NH</span></div>
+<div style="padding:4px 18px 8px;display:flex;align-items:center;gap:8px"><span style="font-weight:600;font-size:18px;flex:1">My Attention</span><span class="ch" style="color:var(--wait)">4 block work</span></div><div style="padding:0 18px 10px;display:flex;gap:6px"><span class="ch" style="color:var(--tx)">All</span><span class="ch">Approvals 2</span><span class="ch">Decisions 1</span><span class="ch">Findings 1</span></div>
+<div style="flex:1;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:4px 14px">
+<a href="Attention.dc.html" class="pn" style="padding:14px;border-color:var(--wait);display:flex;flex-direction:column;gap:8px"><span style="display:flex;gap:8px;align-items:center"><span class="lb" style="color:var(--wait)">Approval · due today</span><span style="flex:1"></span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" style="width:14px;height:14px;color:var(--tx3)"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span><span style="font-weight:600;font-size:15px">Send 6 invitation emails to pilot patients</span><span style="font-size:12.5px;color:var(--tx2)">Clinic booking launch · Release agent asks · policy P-07</span></a>
+<div class="pn" style="padding:14px;display:flex;flex-direction:column;gap:8px"><span class="lb">Finding · high</span><span style="font-weight:600;font-size:15px">Slot grid cannot be used with a keyboard</span><span style="font-size:12.5px;color:var(--tx2)">Accessibility critic · fix ready to review</span></div>
+<div class="pn" style="padding:14px;display:flex;flex-direction:column;gap:8px"><span class="lb">Decision</span><span class="se" style="font-size:19px;line-height:1.25">Should evidence from before 2023 count?</span><span style="font-size:12.5px;color:var(--tx2)">Ambient notes market scan · 2 options</span></div>
+<div class="pn" style="padding:14px;display:flex;flex-direction:column;gap:8px"><span class="lb">Approval</span><span style="font-weight:600;font-size:15px">Raise Ledger API v2 budget by $500</span><span style="font-size:12.5px;color:var(--tx2)">Past the 80% soft limit · Kenji asks</span></div>
+</div>
+<nav style="height:76px;border-top:1px solid var(--ln);display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;background:var(--s1)">
+<span style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--tx3)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5h-11z"/><path d="M6.5 13.5v-3.5h3v3.5"/></svg>Home</span>
+<span style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--aci)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 9.5h3.5l1 2h3l1-2H14"/><path d="M3.5 3.5h9L14 9.5v4H2v-4z"/></svg>Attention</span>
+<span style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--tx3)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h4l1.5 1.5H14v7H2z"/></svg>Projects</span>
+<span style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--tx3)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.25"/><path d="M10.25 10.25 13.5 13.5"/></svg>Ask</span></nav>
+</div>
+
+<div style="width:390px;height:844px;border-radius:44px;border:10px solid #050506;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)">
+<div style="height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font:600 13px 'Instrument Sans'"><span>9:41</span><span style="width:110px;height:28px;border-radius:14px;background:#050506"></span><span class="mo" style="font-size:11px">5G</span></div>
+<div style="padding:6px 18px 10px;display:flex;align-items:center;gap:10px;color:var(--tx2)"><span style="transform:rotate(180deg);display:inline-flex"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 4.5 10 8l-3.5 3.5"/></svg></span><span>My Attention</span></div>
+<div style="flex:1;overflow:hidden;padding:4px 18px;display:flex;flex-direction:column;gap:14px">
+<div><div class="lb" style="color:var(--wait)">Approval requested · expires in 46 h</div><h1 style="margin:6px 0 0;font-size:20px;font-weight:600;line-height:1.25">Send 6 invitation emails to pilot patients</h1></div>
+<div class="pn" style="padding:4px 14px">
+<div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:13px"><span style="color:var(--tx3);width:92px;flex:none">Action</span><span>Email from bookings@northside-clinic</span></div>
+<div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:13px"><span style="color:var(--tx3);width:92px;flex:none">Target</span><span>6 patients who opted in at Northside</span></div>
+<div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:13px"><span style="color:var(--tx3);width:92px;flex:none">Reversible</span><span style="color:var(--crit)">No. Sent email cannot be recalled</span></div>
+<div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:13px"><span style="color:var(--tx3);width:92px;flex:none">Cost</span><span class="mo">$0.02</span></div>
+<div style="display:flex;gap:10px;padding:9px 0;font-size:13px"><span style="color:var(--tx3);width:92px;flex:none">Why asked</span><span>Policy P-07: external messages need the owner</span></div></div>
+<div><div class="lb" style="margin-bottom:6px">Rationale from the release agent</div><p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--tx2)">The booking page passed the accessibility re-check. These six patients asked to try online booking first. The email links to the live page.</p></div>
+<a href="WorkbenchReview.dc.html" style="display:flex;gap:6px;align-items:center;font-size:13px;color:var(--aci)">Preview the email<svg class="ic" viewBox="0 0 16 16" aria-hidden="true" style="width:13px;height:13px"><path d="M6.5 4.5 10 8l-3.5 3.5"/></svg></a>
+</div>
+<div style="padding:12px 18px 30px;border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:8px;background:var(--s1)">
+<button type="button" class="btn p" style="height:44px;justify-content:center;font-size:14px">Approve and send</button>
+<div style="display:flex;gap:8px"><button type="button" class="btn" style="flex:1;height:40px;justify-content:center">Approve with edits</button><button type="button" class="btn" style="flex:1;height:40px;justify-content:center">Reject</button></div>
+<button type="button" class="btn q" style="height:32px;justify-content:center">Delegate to Lena</button></div>
+</div>
+</div>
+<div style="font-size:12.5px;color:var(--tx2);max-width:820px;text-align:center">Phone: triage, approve, decide and read. The rail becomes a bottom bar with Home, Attention, Projects and Ask, and the inspector opens as a bottom sheet. Approvals, questions and reviews work fully; configuration screens are read-only with a note to continue on desktop.</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["dark", "light"], "default": "dark"}, "$preview": {"width": 1000, "height": 1000}}'>
+class Component extends DCLogic {
+state = { themeOverride: null, menu: null };
+renderVals() {
+  const t = this.state.themeOverride ?? this.props.theme ?? 'dark';
+  return {
+    theme: t, isDark: t === 'dark', isLight: t === 'light', otherTheme: t === 'dark' ? 'light' : 'dark',
+    toggleTheme: () => this.setState({ themeOverride: t === 'dark' ? 'light' : 'dark' }),
+    setDark: () => this.setState({ themeOverride: 'dark' }),
+    setLight: () => this.setState({ themeOverride: 'light' }),
+    segDark: t === 'dark' ? 'background:var(--s3);color:var(--tx)' : 'background:transparent;color:var(--tx3)',
+    segLight: t === 'light' ? 'background:var(--s3);color:var(--tx)' : 'background:transparent;color:var(--tx3)',
+    userOpen: this.state.menu === 'user', projOpen: this.state.menu === 'project',
+    toggleUser: () => this.setState({ menu: this.state.menu === 'user' ? null : 'user' }),
+    toggleProj: () => this.setState({ menu: this.state.menu === 'project' ? null : 'project' }),
+  };
+}
+
+}
+</script>
+</body>
+</html>

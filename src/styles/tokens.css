@@ -1,0 +1,63 @@
+/*
+ * Signal on Ground: Xccelera Studio product UI tokens.
+ * Transcribed from the Phase 3 UX doc, Section 6, and the Foundations artboard
+ * (design/app/Foundations.dc.html). No Design System artifact exists yet, so
+ * design-pull has no generator input; see design/REQUESTS.md.
+ * Graphite is the dark mode, Paper the light mode.
+ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0e0f11;
+  --surface-1: #15171a;
+  --surface-2: #1c1f23;
+  --surface-3: #252930;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --text: #ecedee;
+  --text-2: #a3a8af;
+  --text-3: #7c828a;
+  --signal: #c8f031;
+  --signal-ink: #c8f031;
+  --on-signal: #111300;
+  --signal-soft: rgba(200, 240, 49, 0.12);
+  --running: #5ab4ff;
+  --waiting: #f2b441;
+  --critical: #ff6b6b;
+  --passed: #46d39a;
+  --cap-software: #7ea6f2;
+  --cap-research: #e3a857;
+  --cap-design: #e784b0;
+  --cap-data: #6fcdc4;
+  --cap-legal: #b9a4f0;
+  --shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+  --scrim: rgba(5, 6, 8, 0.6);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ground: #f4f3ef;
+  --surface-1: #fbfaf8;
+  --surface-2: #ffffff;
+  --surface-3: #eceae4;
+  --line: rgba(20, 20, 16, 0.09);
+  --line-strong: rgba(20, 20, 16, 0.16);
+  --text: #17181a;
+  --text-2: #55595f;
+  --text-3: #6c7177;
+  --signal: #c8f031;
+  --signal-ink: #4a6400;
+  --on-signal: #111300;
+  --signal-soft: rgba(124, 160, 0, 0.14);
+  --running: #1f6fd1;
+  --waiting: #8f5a00;
+  --critical: #d23b3b;
+  --passed: #18774d;
+  --cap-software: #3a63c4;
+  --cap-research: #a86a1e;
+  --cap-design: #b8467a;
+  --cap-data: #1f8a80;
+  --cap-legal: #6b4fc4;
+  --shadow: 0 16px 48px rgba(20, 20, 16, 0.16);
+  --scrim: rgba(20, 20, 16, 0.28);
+}
