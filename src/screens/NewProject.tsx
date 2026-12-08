@@ -39,20 +39,6 @@ const TEMPLATES: { id: string; label: string; text: string; sub: string }[] = [
   { id: "core", label: "Something else", text: "Prepare the Q1 board pack with the numbers and the narrative.", sub: "Core Kit only" },
 ];
 
-const CRIT_BY_CAP: Record<string, Crit[]> = {
-  research: [
-    { text: "Every claim cites at least one independent source", kind: "measurable" },
-    { text: "A short list of open risks and unknowns", kind: "qualitative" },
-  ],
-  design: [{ text: "People finish the main task in a usability test", kind: "measurable" }],
-  software: [
-    { text: "All existing tests still pass", kind: "measurable" },
-    { text: "No open high security findings", kind: "measurable" },
-  ],
-  data: [{ text: "Every number states its method and sample size", kind: "measurable" }],
-  legal: [{ text: "Counsel signs off the conclusion", kind: "qualitative" }],
-};
-
 const clock = () => new Date().toTimeString().slice(0, 5);
 
 export function NewProject() {
@@ -93,7 +79,7 @@ export function NewProject() {
     caps.forEach((c) => (acc[c] = installs.some((i) => i.capId === c) ? "on" : "off"));
     setAccepted(acc);
     const cs: Crit[] = [];
-    caps.forEach((c) => cs.push(...(CRIT_BY_CAP[c] ?? []).map((x) => ({ ...x }))));
+    caps.forEach((c) => cs.push(...(capById(c).playbook?.criteria ?? []).map((x) => ({ ...x }))));
     cs.push({ text: `The outcome is accepted by ${me.name}`, kind: "qualitative" });
     setCrit(cs);
     const sb = caps.reduce((n, c) => n + (capById(c).suggestedBudget ?? 0), 0);
@@ -234,7 +220,7 @@ export function NewProject() {
       budget: { spent: 0, reserved: 0, limit: budget, envelope: `${ws.name.split(" ")[0]} envelope` },
       composition: 1,
       history: [{ version: 1, text: "Project created with the Core Kit", by: me.name, when: "just now" }],
-      capabilities: [{ capId: "core", status: "active", version: "1.6.0", activatedAt: "today", granted: [] }],
+      capabilities: [{ capId: "core", status: "active", version: "native", activatedAt: "today", granted: [] }],
       resources: binds.map((b, i) => ({ ...b, id: `nr${i}` })),
       memberIds: [state.persona],
       agentIds: ["pc", "ku"],
@@ -248,7 +234,7 @@ export function NewProject() {
       suggested: [],
       defaultLocation: location === "local" ? "Local companion" : location === "cloud" ? "Cloud" : "Policy decides",
       policyPreset: preset,
-      connectorIds: Array.from(new Set(binds.map((b) => (b.via.includes("Drive") ? "drive" : b.via.includes("GitHub") ? "github" : "")).filter(Boolean))),
+      connectorIds: Array.from(new Set(binds.flatMap((b) => state.connectors.filter((c) => b.via.startsWith(c.name)).map((c) => c.id)))),
       views: {},
       hiddenViews: [],
     };

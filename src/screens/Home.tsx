@@ -302,14 +302,9 @@ export function Home() {
                     <Icon name={n.text.includes("available") ? "up" : n.text.includes("budget") ? "coin" : n.text.includes("sign in") ? "tri" : "spark"} size={15} style={{ color: n.text.includes("activated") || n.text.includes("installed") ? "var(--signal-ink)" : "var(--waiting)", marginTop: 1 }} />
                     <span>
                       {n.text}{" "}
-                      {n.text.includes("2.4 is available") && (
-                        <button type="button" className="link" style={{ background: "none", border: 0, padding: 0, cursor: "pointer", fontSize: 12.5 }} onClick={() => go(R.library("catalog", "research"))}>
-                          Review
-                        </button>
-                      )}
-                      {n.text.includes("sign in again") && (
-                        <button type="button" className="link" style={{ background: "none", border: 0, padding: 0, cursor: "pointer", fontSize: 12.5 }} onClick={() => go(R.p("ledger", "integrations", "linear"))}>
-                          Sign in
+                      {n.action && (
+                        <button type="button" className="link" style={{ background: "none", border: 0, padding: 0, cursor: "pointer", fontSize: 12.5 }} onClick={() => go(n.action!.route)}>
+                          {n.action.label}
                         </button>
                       )}
                     </span>

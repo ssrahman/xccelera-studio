@@ -467,7 +467,7 @@ export const clinic: Project = {
   connectorIds: ["github", "slack", "drive"],
   hiddenViews: [],
   views: {
-    sources: {
+    "research.sources": {
       intro: "Source collections bound to this project, and what the scouts kept from them.",
       columns: ["Source", "Collection", "Kind", "Kept"],
       rows: [
@@ -479,7 +479,7 @@ export const clinic: Project = {
         { id: "6", cells: ["Patient portal analytics", "analytics-warehouse", "read only", "pending"], status: "wait" },
       ],
     },
-    evidence: {
+    "research.evidence": {
       intro: "Claims and the sources behind them. The evidence critic grades independence.",
       columns: ["Claim", "Sources", "Independent", "Strength"],
       rows: [
@@ -492,7 +492,7 @@ export const clinic: Project = {
       ],
       summary: "31 rows. 1 hypothesis lacks support.",
     },
-    hypotheses: {
+    "research.hypotheses": {
       columns: ["Hypothesis", "Evidence", "Status"],
       rows: [
         { id: "1", cells: ["Seeing real availability drives online booking", "5 claims", "supported"], status: "ok" },
@@ -501,8 +501,8 @@ export const clinic: Project = {
         { id: "4", cells: ["Online booking reduces no-shows", "1 weak claim", "lacks support"], status: "crit" },
       ],
     },
-    briefs: { columns: ["Brief", "Version", "Status"], rows: [{ id: "1", cells: ["Booking flow brief", "v2", "accepted"], status: "ok", link: "a4" }] },
-    flows: {
+    "design.briefs": { columns: ["Brief", "Version", "Status"], rows: [{ id: "1", cells: ["Booking flow brief", "v2", "accepted"], status: "ok", link: "a4" }] },
+    "design.flows": {
       columns: ["Flow", "Screens", "Status"],
       rows: [
         { id: "1", cells: ["Book a first appointment", "3", "in prototype"], status: "run", link: "a5" },
@@ -510,12 +510,12 @@ export const clinic: Project = {
         { id: "3", cells: ["Cancel and free the slot", "2", "in prototype"], status: "run", link: "a5" },
       ],
     },
-    prototypes: { columns: ["Prototype", "Version", "Findings", "Status"], rows: [{ id: "1", cells: ["Booking flow prototype", "v3", "1 high open", "in review"], status: "wait", link: "a5" }, { id: "2", cells: ["Slot grid keyboard map", "v1", "none", "draft"], status: "idle", link: "a5" }] },
-    "design-reviews": { columns: ["Review", "Critic", "Result"], rows: [{ id: "1", cells: ["Prototype v2", "Accessibility critic", "2 findings, 1 high"], status: "crit", link: "a5" }, { id: "2", cells: ["Brief v1", "Brief critic", "passed"], status: "ok", link: "a4" }] },
-    architecture: { columns: ["Record", "Status", "Date"], rows: [{ id: "1", cells: ["Slots API spec v4", "accepted", "3 Dec"], status: "ok", link: "a7" }, { id: "2", cells: ["ADR-003 Patient data stays in the clinic system", "accepted", "12 Oct"], status: "ok" }] },
-    repositories: { columns: ["Repository", "Access", "Default branch", "CI"], rows: [{ id: "1", cells: ["booking-api", "branches and pull requests", "main", "412 tests passing"], status: "ok" }, { id: "2", cells: ["clinic-web", "branches and pull requests", "main", "188 tests passing"], status: "ok" }, { id: "3", cells: ["clinic-infra", "read only", "main", "no CI"], status: "idle" }] },
-    changes: { columns: ["Change", "Repository", "Author", "Status"], rows: [{ id: "1", cells: ["Slot grid keyboard access", "clinic-web", "Developer team", "in review"], status: "wait", link: "a8" }, { id: "2", cells: ["Slot holds", "booking-api", "Developer team", "running locally"], status: "run" }, { id: "3", cells: ["Slots endpoint", "booking-api", "Developer team", "merged"], status: "ok" }] },
-    quality: { columns: ["Gate", "Result", "Blocks"], rows: [{ id: "1", cells: ["Tests pass", "600 of 601", "no"], status: "ok" }, { id: "2", cells: ["Accessibility critic passes", "1 high open", "delivery"], status: "crit" }, { id: "3", cells: ["No high security findings", "0 open", "no"], status: "ok" }] },
-    releases: { columns: ["Release", "Target", "Status"], rows: [{ id: "1", cells: ["Pilot to Northside", "clinic-prod", "planned"], status: "idle" }] },
+    "design.prototypes": { columns: ["Prototype", "Version", "Findings", "Status"], rows: [{ id: "1", cells: ["Booking flow prototype", "v3", "1 high open", "in review"], status: "wait", link: "a5" }, { id: "2", cells: ["Slot grid keyboard map", "v1", "none", "draft"], status: "idle", link: "a5" }] },
+    "design.design-reviews": { columns: ["Review", "Critic", "Result"], rows: [{ id: "1", cells: ["Prototype v2", "Accessibility critic", "2 findings, 1 high"], status: "crit", link: "a5" }, { id: "2", cells: ["Brief v1", "Brief critic", "passed"], status: "ok", link: "a4" }] },
+    "software.architecture": { columns: ["Record", "Status", "Date"], rows: [{ id: "1", cells: ["Slots API spec v4", "accepted", "3 Dec"], status: "ok", link: "a7" }, { id: "2", cells: ["ADR-003 Patient data stays in the clinic system", "accepted", "12 Oct"], status: "ok" }] },
+    "software.repositories": { columns: ["Repository", "Access", "Default branch", "CI"], rows: [{ id: "1", cells: ["booking-api", "branches and pull requests", "main", "412 tests passing"], status: "ok" }, { id: "2", cells: ["clinic-web", "branches and pull requests", "main", "188 tests passing"], status: "ok" }, { id: "3", cells: ["clinic-infra", "read only", "main", "no CI"], status: "idle" }] },
+    "software.changes": { columns: ["Change", "Repository", "Author", "Status"], rows: [{ id: "1", cells: ["Slot grid keyboard access", "clinic-web", "Developer team", "in review"], status: "wait", link: "a8" }, { id: "2", cells: ["Slot holds", "booking-api", "Developer team", "running locally"], status: "run" }, { id: "3", cells: ["Slots endpoint", "booking-api", "Developer team", "merged"], status: "ok" }] },
+    "software.quality": { columns: ["Gate", "Result", "Blocks"], rows: [{ id: "1", cells: ["Tests pass", "600 of 601", "no"], status: "ok" }, { id: "2", cells: ["Accessibility critic passes", "1 high open", "delivery"], status: "crit" }, { id: "3", cells: ["No high security findings", "0 open", "no"], status: "ok" }] },
+    "software.releases": { columns: ["Release", "Target", "Status"], rows: [{ id: "1", cells: ["Pilot to Northside", "clinic-prod", "planned"], status: "idle" }] },
   },
 };

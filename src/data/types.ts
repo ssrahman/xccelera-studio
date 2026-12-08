@@ -8,16 +8,11 @@ export type ThemeMode = "dark" | "light";
 /** Capability marker hue, used only as a line, a chip square or a graph edge. */
 export type Marker = "software" | "research" | "design" | "data" | "legal" | "core";
 
-export type CapId =
-  | "core"
-  | "research"
-  | "design"
-  | "software"
-  | "data"
-  | "legal"
-  | "clinic-sms"
-  | "github"
-  | "opencode";
+/**
+ * Capability ids come from manifests (Spec 12.3 `id`). The platform enumerates none of them, so a
+ * capability nobody has written yet composes the same way as the ones in the sample catalog.
+ */
+export type CapId = string;
 
 export type CapKind = "native" | "factory" | "connector-pack" | "runtime-adapter";
 
@@ -31,30 +26,22 @@ export type ResourceKind =
   | "document-folder"
   | "channel";
 
-/** The view kinds a capability can contribute. The shell renders them with platform components. */
-export type ViewKind =
-  | "sources"
-  | "evidence"
-  | "hypotheses"
-  | "reports"
-  | "briefs"
-  | "flows"
-  | "prototypes"
-  | "design-reviews"
-  | "architecture"
-  | "repositories"
-  | "changes"
-  | "quality"
-  | "releases"
-  | "datasets"
-  | "pipelines"
-  | "analyses"
-  | "matters"
-  | "clauses";
+/**
+ * A view id, unique only inside its capability (Spec 6.3 step 5: same-named entries from two
+ * capabilities stay separate). Views are keyed as `capId.viewId` wherever the project stores them.
+ */
+export type ViewKind = string;
 
 export interface NavContribution {
   id: ViewKind;
   label: string;
+  /** Manifest order inside the group (Spec 6.2 `order`); entries without one follow, by title. */
+  order?: number;
+  /**
+   * Data binding for the generic view (Spec 12.3 view contract). Artifact types listed here are
+   * queried from the project's artifacts; otherwise the view shows the capability's own records.
+   */
+  artifactTypes?: string[];
   /** Entry is shown only when the project has a resource of this kind bound (Spec 6.3 `when`). */
   whenResource?: ResourceKind;
 }
@@ -100,6 +87,36 @@ export interface Capability {
   estimate?: string;
   versions: { v: string; date: string; note: string; grows?: string[] }[];
   suggestedBudget?: number;
+  /** The default playbook the planner instantiates (Spec 2.3 and 4.2 `playbooks`). */
+  playbook?: Playbook;
+}
+
+/**
+ * A playbook is a planner template (Q1, answered): criteria it proposes, the one question worth
+ * asking before planning, and the steps it contributes. The planner holds no domain steps itself.
+ */
+export interface Playbook {
+  criteria: { text: string; kind: "measurable" | "qualitative" }[];
+  question?: Omit<ObjectiveQuestion, "answer">;
+  steps: PlaybookStep[];
+}
+
+export interface PlaybookStep {
+  /** 0 understand, 1 shape, 2 build and deliver. Plans order capabilities by their earliest phase. */
+  phase: number;
+  title: string;
+  workType: string;
+  /** Agent template ids in order of preference; "owner" means the objective's accountable person. */
+  assignee: string[];
+  assigneeNote?: string;
+  /** Each evaluator as a preference list, like `assignee`. */
+  evaluators?: string[][];
+  evaluatorNote?: string;
+  estimate: [number, number];
+  risk?: "low" | "medium" | "high";
+  location?: "cloud" | "policy";
+  approval?: string;
+  script: string[];
 }
 
 export interface WorkspaceInstall {
@@ -485,6 +502,8 @@ export interface NotifyItem {
   text: string;
   projectId?: string;
   at: string;
+  /** Where the notification leads, carried by the event rather than guessed from its words. */
+  action?: { label: string; route: string };
 }
 
 export interface AuditEntry {

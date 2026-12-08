@@ -20,7 +20,7 @@ import type {
 } from "@/data/types";
 import { draftObjective, generatePlan } from "@/lib/compose";
 
-export const STATE_VERSION = 9;
+export const STATE_VERSION = 10;
 
 export interface State {
   v: number;
@@ -51,6 +51,8 @@ export interface State {
 
 export function initialState(): State {
   const projects = [clinic, ledger, ambient, board].map((p) => structuredClone(p));
+  // Status lines are derived from the steps, never typed into the sample data, so every surface agrees.
+  for (const p of projects) for (const o of p.objectives) refresh(o);
   return {
     v: STATE_VERSION,
     theme: "dark",
@@ -123,7 +125,7 @@ export type Act =
   | { type: "plan-reject"; projectId: string; objectiveId: string; reason: string }
   | { type: "stage-advance"; projectId: string; objectiveId: string; stage: Stage }
   | { type: "step-control"; projectId: string; objectiveId: string; stepId: string; op: "pause" | "resume" | "cancel" | "takeover" | "move-local" | "move-cloud" }
-  | { type: "approval"; id: string; decision: "approve" | "edits" | "reject" | "delegate" | "snooze"; option?: number; reason?: string; to?: string }
+  | { type: "approval"; id: string; decision: "approve" | "edits" | "reject" | "delegate" | "snooze"; option?: number; reason?: string; to?: string; toAgent?: string }
   | { type: "approval-batch"; ids: string[] }
   | { type: "answer"; id: string; option: number }
   | { type: "review-decide"; id: string; option: number }
@@ -173,6 +175,9 @@ function reach(o: Objective, st: Stage) {
   o.stage = st;
   if (stageOrder.indexOf(st) > stageOrder.indexOf(o.reached)) o.reached = st;
 }
+
+/** UQ-05: an approval may go to an agent only when it is reversible, internal and low cost. */
+export const canDelegateToAgent = (it: AttentionItem) => !!it.lowRisk && !it.external && it.reversible === "yes";
 
 export function objectiveStatus(o: Objective): string {
   if (o.completed) return "Accepted";
@@ -847,6 +852,14 @@ export function reducer(prev: State, a: Act): State {
         }
         audit(s, "approval.rejected", `${it.title}: ${a.reason}`, it.projectId);
         toast(s, "Rejected with your reason. Nothing was sent.", "info");
+      } else if (a.decision === "delegate" && a.toAgent) {
+        // UQ-05: only reversible, internal, low-cost approvals may go to an agent, under a policy, with audit.
+        const agent = s.agents.find((x) => x.id === a.toAgent);
+        if (!agent || !canDelegateToAgent(it)) return prev;
+        it.status = "delegated";
+        it.outcome = `Delegated to ${agent.name} under P-05, on behalf of ${personById(s.persona).name}`;
+        audit(s, "approval.delegated_to_agent", `${it.title} to ${agent.name} under P-05, on behalf of ${personById(s.persona).name}`, it.projectId);
+        toast(s, `${agent.name} decides this one under P-05. The audit log records it in your name.`, "info");
       } else if (a.decision === "delegate") {
         it.status = "delegated";
         it.assigneeId = a.to ?? "lf";

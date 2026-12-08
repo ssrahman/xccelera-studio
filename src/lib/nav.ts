@@ -3,8 +3,8 @@
  * logic of its own. Inputs: active capabilities in activation order, their `nav` contributions,
  * bound resources (for `when` conditions) and the person's hidden views.
  */
-import { capById } from "@/data/capabilities";
-import type { CapId, Marker, Project, ResourceKind, ViewKind } from "@/data/types";
+import { CAPABILITIES, capById } from "@/data/capabilities";
+import type { CapId, Marker, NavContribution, Project, ResourceKind, ViewKind } from "@/data/types";
 
 export interface NavEntry {
   id: ViewKind;
@@ -37,26 +37,22 @@ export const resourceKindLabel = (k: ResourceKind) => KIND_LABEL[k];
 /** "Source collection", for table cells and pickers. */
 export const resourceKindName = (k: ResourceKind) => KIND_LABEL[k].replace(/^an? /, "").replace(/^./, (c) => c.toUpperCase());
 
-/** Views backed by artifact types count artifacts; the rest count their rows. */
-export const VIEW_ARTIFACT_TYPES: Partial<Record<ViewKind, string[]>> = {
-  reports: ["research.report"],
-  briefs: ["design.brief"],
-  prototypes: ["design.prototype"],
-  architecture: ["software.adr", "software.api_spec"],
-  changes: ["software.change"],
-  analyses: ["data.analysis"],
-};
+/** Where a project keeps a contributed view's records: namespaced, so two capabilities never share one. */
+export const viewKey = (capId: CapId, viewId: ViewKind) => `${capId}.${viewId}`;
 
-export function viewCount(project: Project, id: ViewKind): number | undefined {
-  const rows = project.views[id]?.rows.length;
+/** Records for a view, or the artifacts its manifest binds it to (Spec 12.3 view contract). */
+export function viewCount(project: Project, capId: CapId, nav: NavContribution): number | undefined {
+  const rows = project.views[viewKey(capId, nav.id)]?.rows.length;
   if (rows) return rows;
-  const types = VIEW_ARTIFACT_TYPES[id];
-  if (types) {
-    const n = project.artifacts.filter((a) => types.includes(a.type)).length;
+  if (nav.artifactTypes) {
+    const n = project.artifacts.filter((a) => nav.artifactTypes!.includes(a.type)).length;
     return n || undefined;
   }
   return undefined;
 }
+
+/** Spec 6.3 step 6: manifest order, then title. Entries without an order follow those with one. */
+const byOrder = (a: NavContribution, b: NavContribution) => (a.order ?? 1e6) - (b.order ?? 1e6) || 0;
 
 export const MAX_ENTRIES = 7;
 
@@ -70,17 +66,17 @@ export function resolveNav(project: Project, newEntries: string[] = []): NavGrou
     const entries: NavEntry[] = [];
     const hidden: NavGroup["hidden"] = [];
     const missing = new Map<ResourceKind, string[]>();
-    for (const n of cap.nav) {
+    for (const n of [...cap.nav].sort(byOrder)) {
       if (n.whenResource && !bound.has(n.whenResource)) {
         missing.set(n.whenResource, [...(missing.get(n.whenResource) ?? []), n.label]);
         hidden.push({ id: n.id, label: n.label, reason: `needs ${KIND_LABEL[n.whenResource]}` });
         continue;
       }
-      if (project.hiddenViews.includes(`${cap.id}.${n.id}`)) {
+      if (project.hiddenViews.includes(viewKey(cap.id, n.id))) {
         hidden.push({ id: n.id, label: n.label, reason: "you hid it" });
         continue;
       }
-      entries.push({ id: n.id, label: n.label, count: viewCount(project, n.id), isNew: newEntries.includes(`${cap.id}.${n.id}`) });
+      entries.push({ id: n.id, label: n.label, count: viewCount(project, cap.id, n), isNew: newEntries.includes(viewKey(cap.id, n.id)) });
     }
     groups.push({
       capId: cap.id,
@@ -111,6 +107,12 @@ export const capMarker = (capId: CapId | "workspace" | string) => (capId === "wo
 export const kindSlug = (k: ResourceKind) => k.replace(/-/g, "");
 export const kindFromSlug = (s?: string): ResourceKind | undefined => (Object.keys(KIND_LABEL) as ResourceKind[]).find((k) => kindSlug(k) === s);
 
-/** Capability ids may contain hyphens (clinic-sms); routes carry this slug instead. */
-export const capSlug = (id: string) => id.replace(/-/g, "");
-export const capFromSlug = (s?: string): CapId | undefined => (s ? (["core", "research", "design", "software", "data", "legal", "clinic-sms", "github", "opencode"] as CapId[]).find((c) => capSlug(c) === s) : undefined);
+/**
+ * Route segments are joined with hyphens, and manifest ids may contain one (a `design-reviews`
+ * view, a `clinic-sms` capability). Routes carry this slug, and the ids are found again by
+ * matching slugs against the manifests, so no id list lives in the shell.
+ */
+export const slug = (id: string) => id.replace(/[^A-Za-z0-9]/g, "").toLowerCase();
+export const capSlug = slug;
+export const capFromSlug = (s?: string): CapId | undefined => (s ? CAPABILITIES.find((c) => slug(c.id) === s)?.id : undefined);
+export const navFromSlug = (capId: CapId, s?: string): NavContribution | undefined => (s ? capById(capId).nav.find((n) => slug(n.id) === s) : undefined);

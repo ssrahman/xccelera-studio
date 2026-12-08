@@ -34,6 +34,9 @@ export type Route =
   | { name: "library"; kind: "agents" | "catalog"; itemId?: string }
   | { name: "project"; projectId: string; surface: Surface; a?: string; b?: string; c?: string };
 
+/** Same rule as `slug` in lib/nav, kept here so the router has no dependency on the catalog. */
+const slugId = (id: string) => id.replace(/[^A-Za-z0-9]/g, "").toLowerCase();
+
 export function parseHash(hash: string): Route {
   const h = hash.replace(/^#/, "");
   const seg = h.split("-").filter(Boolean);
@@ -80,7 +83,8 @@ export const R = {
   library: (kind: "agents" | "catalog", itemId?: string): Route => ({ name: "library", kind, itemId }),
   p: (projectId: string, surface: Surface = "overview", a?: string, b?: string, c?: string): Route => ({ name: "project", projectId, surface, a, b, c }),
   wb: (projectId: string, objectiveId?: string, stage?: Stage): Route => ({ name: "project", projectId, surface: "workbench", a: objectiveId, b: stage }),
-  view: (projectId: string, capId: string, viewId: string): Route => ({ name: "project", projectId, surface: "x", a: capId, b: viewId }),
+  /** Capability and view ids are slugged: manifest ids may contain hyphens, which the hash uses as a separator. */
+  view: (projectId: string, capId: string, viewId: string): Route => ({ name: "project", projectId, surface: "x", a: slugId(capId), b: slugId(viewId) }),
 };
 
 interface RouterValue {

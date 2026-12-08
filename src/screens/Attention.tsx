@@ -138,8 +138,9 @@ function InstallBlock({ item }: { item: AttentionItem }) {
   const { state, dispatch } = useStore();
   const { go } = useRouter();
   const req = state.installRequests.find((r) => r.id === item.requestId);
-  const cap = capById(req?.capId ?? "clinic-sms");
   const admin = state.persona === "tr";
+  if (!req) return null;
+  const cap = capById(req.capId);
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <div className="pn" style={{ padding: 14 }}>

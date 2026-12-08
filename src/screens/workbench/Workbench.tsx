@@ -98,19 +98,27 @@ function Header({ p, o }: { p: Project; o: Objective }) {
       </div>
       <h1 className="se" style={{ margin: "6px 0 0", fontSize: 24, lineHeight: "30px" }}>{o.title}</h1>
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 12, fontSize: 12 }}>
-        {o.criteria.filter((c) => c.state !== "removed").map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            className={c.state === "proposed" ? "chip proposed" : "chip"}
-            style={{ height: 22, color: "var(--text-2)" }}
-            title={c.state === "proposed" ? "Proposed criterion: click to accept" : `${c.kind}${c.measure ? `: ${c.measure}` : ""}${c.judge ? `, judged by ${c.judge}` : ""}`}
-            onClick={() => c.state === "proposed" && dispatch({ type: "criterion", projectId: p.id, objectiveId: o.id, criterionId: c.id, op: "accept" })}
-          >
-            {c.state === "met" ? <Icon name="check" size={12} style={{ color: "var(--passed)" }} /> : c.state === "proposed" ? <Icon name="plus" size={12} style={{ color: "var(--text-3)" }} /> : <Dot hollow />}
-            {c.text}
-          </button>
-        ))}
+        {o.criteria.filter((c) => c.state !== "removed").map((c) =>
+          c.state === "proposed" ? (
+            <button
+              key={c.id}
+              type="button"
+              className="chip proposed"
+              style={{ height: 22, color: "var(--text-2)" }}
+              title="Proposed criterion: click to accept"
+              onClick={() => dispatch({ type: "criterion", projectId: p.id, objectiveId: o.id, criterionId: c.id, op: "accept" })}
+            >
+              <Icon name="plus" size={12} style={{ color: "var(--text-3)" }} />
+              {c.text}
+            </button>
+          ) : (
+            // Accepted criteria are read-only here; the tooltip says how each is judged.
+            <span key={c.id} className="chip" style={{ height: 22, color: "var(--text-2)" }} title={`${c.state === "met" ? "Met. " : ""}${c.kind}${c.measure ? `: ${c.measure}` : ""}${c.judge ? `, judged by ${c.judge}` : ""}`}>
+              {c.state === "met" ? <Icon name="check" size={12} style={{ color: "var(--passed)" }} /> : <Dot hollow />}
+              {c.text}
+            </span>
+          ),
+        )}
         {adding ? (
           <form
             onSubmit={(e) => {

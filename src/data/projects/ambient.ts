@@ -159,7 +159,7 @@ export const ambient: Project = {
   connectorIds: ["drive"],
   hiddenViews: [],
   views: {
-    sources: {
+    "research.sources": {
       intro: "Source collections bound to this project, and what the scouts kept from them.",
       columns: ["Source", "Collection", "Kind", "Kept"],
       rows: [
@@ -170,7 +170,7 @@ export const ambient: Project = {
       ],
       summary: "160 sources found, 58 kept.",
     },
-    evidence: {
+    "research.evidence": {
       columns: ["Claim", "Sources", "Independent", "Strength"],
       rows: [
         { id: "1", cells: ["Documentation spend baseline $410M", "2 analyst reports", "yes", "strong"], status: "ok", link: "b3" },
@@ -181,7 +181,7 @@ export const ambient: Project = {
       ],
       summary: "58 rows. 1 row is not independent.",
     },
-    hypotheses: {
+    "research.hypotheses": {
       columns: ["Hypothesis", "Evidence", "Status"],
       rows: [
         { id: "1", cells: ["Specialty clinics buy first", "6 claims", "supported"], status: "ok" },

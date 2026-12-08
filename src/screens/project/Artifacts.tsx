@@ -11,6 +11,7 @@ import { CapMark, Empty, Participant, SimNote, Tabs } from "@/components/ui/prim
 import { capById } from "@/data/capabilities";
 import { personById } from "@/data/people";
 import type { Artifact, Project } from "@/data/types";
+import { markerVar } from "@/lib/nav";
 import { R, useRouter } from "@/lib/router";
 import { agentName, useStore } from "@/state/store";
 
@@ -98,7 +99,8 @@ function Viewer({ p, a }: { p: Project; a: Artifact }) {
         </section>
         <section>
           <div className="lb" style={{ marginBottom: 8 }}>Relations</div>
-          {a.relations.map((r, i) => {
+          {/* The objective link below covers "delivers"; a stored copy of it would show twice. */}
+          {a.relations.filter((r) => !(a.objectiveId && r.kind === "delivers" && !r.targetId)).map((r, i) => {
             const t = target(r.targetId);
             return (
               <div key={i} style={{ display: "flex", gap: 10, padding: "3px 0" }}>
@@ -204,7 +206,7 @@ export function Artifacts({ project: p }: { project: Project }) {
             <div className="scroll" style={{ flex: 1, padding: "0 8px 8px" }} role="listbox" aria-label="Artifacts">
               {list.map((a) => (
                 <button key={a.id} type="button" role="option" aria-selected={sel?.id === a.id} onClick={() => go(R.p(p.id, "artifacts", a.id))} className="ni" style={{ alignItems: "flex-start", padding: "8px 10px", minHeight: 0, background: sel?.id === a.id ? "var(--surface-3)" : undefined }}>
-                  <Icon name={a.body.kind === "diff" ? "branch" : "art"} size={15} style={{ color: `var(--cap-${capById(a.capId).marker === "core" ? "software" : capById(a.capId).marker})`, marginTop: 2 }} />
+                  <Icon name={a.body.kind === "diff" ? "branch" : "art"} size={15} style={{ color: markerVar(capById(a.capId).marker), marginTop: 2 }} />
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: "block", color: "var(--text)" }}>{a.title}</span>
                     <span style={{ display: "block", fontSize: 11.5, color: "var(--text-3)" }}>

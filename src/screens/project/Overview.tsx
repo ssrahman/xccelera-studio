@@ -6,15 +6,15 @@ import { capById } from "@/data/capabilities";
 import { personById } from "@/data/people";
 import type { Artifact, Project } from "@/data/types";
 import { money } from "@/lib/format";
-import { capSlug, resolveNav } from "@/lib/nav";
+import { capSlug, resolveNav, resourceKindName, viewKey } from "@/lib/nav";
 import { R, useRouter } from "@/lib/router";
 import { useStore } from "@/state/store";
 
-const ORDER = ["research", "design", "data", "legal", "software", "core"];
-
 function chain(p: Project): (Artifact | { planned: string; capId: string; note: string })[] {
   const linked = p.artifacts.filter((a) => a.relations.some((r) => r.kind === "informs" || r.kind === "satisfies") && a.status !== "superseded");
-  const sorted = [...linked].sort((a, b) => ORDER.indexOf(a.capId) - ORDER.indexOf(b.capId)).slice(0, 3);
+  // Activation order stands in for the order capabilities hand work to each other; the Core Kit goes last.
+  const rank = (capId: string) => (capId === "core" ? 99 : p.capabilities.findIndex((c) => c.capId === capId));
+  const sorted = [...linked].sort((a, b) => rank(a.capId) - rank(b.capId)).slice(0, 3);
   const out: (Artifact | { planned: string; capId: string; note: string })[] = [...sorted];
   for (const o of p.objectives) {
     const st = o.steps.find((s) => s.status === "proposed" && s.capId !== "core");
@@ -159,15 +159,17 @@ export function Overview({ project: p }: { project: Project }) {
             <h2 style={{ fontSize: 15, fontWeight: 600, margin: "0 0 10px" }}>From capabilities</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {groups.map((g) => {
+                // Built only from the manifest and project data, the same way for every capability.
                 const first = g.entries[0];
-                const view = first ? p.views[first.id] : undefined;
+                const withSummary = g.entries.find((e) => p.views[viewKey(g.capId, e.id)]?.summary);
                 const arts = p.artifacts.filter((a) => a.capId === g.capId);
-                const line =
-                  g.capId === "software"
-                    ? `${p.resources.filter((r) => r.kind === "repository").length} repositories bound. ${p.artifacts.filter((a) => a.type === "software.change").length} changes.`
-                    : view?.summary
-                      ? `${g.entries.find((e) => p.views[e.id]?.summary)?.label ?? first.label}: ${view.summary}`
-                      : `${arts.length} artifact${arts.length === 1 ? "" : "s"}, ${arts.filter((a) => a.status === "in review").length} in review.`;
+                const bound = capById(g.capId)
+                  .requires.map((r) => ({ name: resourceKindName(r.kind).toLowerCase(), n: p.resources.filter((x) => x.kind === r.kind).length }))
+                  .filter((x) => x.n > 0)
+                  .map((x) => `${x.n} ${x.n === 1 ? x.name : x.name.replace(/y$/, "ie") + "s"} bound`);
+                const line = withSummary
+                  ? `${withSummary.label}: ${p.views[viewKey(g.capId, withSummary.id)]!.summary}`
+                  : [...bound, `${arts.length} artifact${arts.length === 1 ? "" : "s"}, ${arts.filter((a) => a.status === "in review").length} in review`].join(". ") + ".";
                 return (
                   <button key={g.capId} type="button" className="pn card-row" onClick={() => first && go(R.view(p.id, g.capId, first.id))} style={{ padding: "12px 14px", textAlign: "left", cursor: "pointer" }}>
                     <span className="lb" style={{ color: `var(--cap-${g.marker})` }}>{capById(g.capId).short}</span>

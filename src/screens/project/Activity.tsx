@@ -47,6 +47,10 @@ function RunDetail({ p, r }: { p: Project; r: Run }) {
   const [note, setNote] = useState("");
   const { confirm, node } = useConfirm();
   const agent = state.agents.find((a) => a.id === r.agentId);
+  // Name the plan step the run serves, so the run and the Workbench count steps the same way.
+  const obj = p.objectives.find((o) => o.id === r.objectiveId);
+  const planStep = obj?.steps.find((x) => x.id === r.stepId);
+  const where = planStep && obj ? `plan step ${planStep.n} of ${obj.steps.length}` : r.stepLabel;
   const o = p.objectives.find((x) => x.id === r.objectiveId);
   const st = o?.steps.find((x) => x.id === r.stepId);
   const wi = p.workItems.find((w) => w.id === r.workItemId);
@@ -93,11 +97,11 @@ function RunDetail({ p, r }: { p: Project; r: Run }) {
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
           <span className="chip" style={{ color: r.status === "running" ? "var(--running)" : r.status === "completed" ? "var(--passed)" : r.status === "failed" ? "var(--critical)" : "var(--waiting)" }}>
             <Dot tone={r.status === "running" ? "run" : r.status === "completed" ? "ok" : r.status === "failed" ? "crit" : "wait"} pulse={r.status === "running"} />
-            {r.status === "running" ? "Running" : r.status[0].toUpperCase() + r.status.slice(1)} · {r.stepLabel}
+            {r.status === "running" ? "Running" : r.status[0].toUpperCase() + r.status.slice(1)} · {where}
           </span>
           <span className="chip">
             <AgentShape agent={agent} size={16} />
-            {agent?.name} v{agent?.version}
+            {agent?.name} {agent?.version}
           </span>
           <span className="chip">
             <Icon name={r.location.kind === "local" ? "laptop" : "cloud"} size={12} />
