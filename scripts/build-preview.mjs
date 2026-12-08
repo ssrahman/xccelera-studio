@@ -31,7 +31,7 @@ rmSync(cssOut);
 const search =
   "An interactive prototype of Xccelera Studio, a workspace where people and AI agents pursue objectives inside projects. " +
   "Click through three sample projects, plan and approve agent work in the Workbench, activate capabilities and watch the navigation change. " +
-  "Dark graphite interface with a lime signal colour; all data and agent activity are simulated.";
+  "Dark graphite interface with a blue signal colour from the Xccelera logo; all data and agent activity are simulated.";
 
 const html = `<!DOCTYPE html>
 <html lang="en" data-theme="dark">

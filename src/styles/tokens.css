@@ -4,6 +4,9 @@
  * (design/app/Foundations.dc.html). No Design System artifact exists yet, so
  * design-pull has no generator input; see design/REQUESTS.md.
  * Graphite is the dark mode, Paper the light mode.
+ * Signal is Xccelera blue, taken from the logo gradient (#002ad7 to #5a8aff), since
+ * 2026-12-08; it replaced Signal Volt #c8f031. Running moved to cyan so blue stays the
+ * one signal colour (UX-10).
  */
 :root,
 [data-theme="dark"] {
@@ -17,11 +20,11 @@
   --text: #ecedee;
   --text-2: #a3a8af;
   --text-3: #7c828a;
-  --signal: #c8f031;
-  --signal-ink: #c8f031;
-  --on-signal: #111300;
-  --signal-soft: rgba(200, 240, 49, 0.12);
-  --running: #5ab4ff;
+  --signal: #3366ff;
+  --signal-ink: #7a9dff;
+  --on-signal: #ffffff;
+  --signal-soft: rgba(51, 102, 255, 0.16);
+  --running: #2fc6e3;
   --waiting: #f2b441;
   --critical: #ff6b6b;
   --passed: #46d39a;
@@ -45,11 +48,11 @@
   --text: #17181a;
   --text-2: #55595f;
   --text-3: #6c7177;
-  --signal: #c8f031;
-  --signal-ink: #4a6400;
-  --on-signal: #111300;
-  --signal-soft: rgba(124, 160, 0, 0.14);
-  --running: #1f6fd1;
+  --signal: #1f4fe8;
+  --signal-ink: #1f4fe8;
+  --on-signal: #ffffff;
+  --signal-soft: rgba(31, 79, 232, 0.1);
+  --running: #0a7f99;
   --waiting: #8f5a00;
   --critical: #d23b3b;
   --passed: #18774d;
