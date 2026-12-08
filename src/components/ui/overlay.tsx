@@ -3,7 +3,7 @@
  * Menus, dialogs and drawers. All in-page (the hosted preview blocks browser dialogs).
  * Esc closes the top layer, focus moves into a dialog and returns to the opener on close.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "./Icon";
 
@@ -45,21 +45,47 @@ export function Menu({
   placement?: "below" | "above";
 }) {
   const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState<React.CSSProperties | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const close = () => setOpen(false);
   useDismiss(open, close, ref);
+  // The menu is fixed to the viewport, placed from the trigger's box, so a scrolling or narrow
+  // parent (the sidebar) neither clips it nor scrolls sideways to show it.
+  useLayoutEffect(() => {
+    if (!open) return setPos(null);
+    const place = () => {
+      const r = ref.current?.getBoundingClientRect();
+      if (!r) return;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const w = Math.min(width, vw - 16);
+      const left = Math.max(8, Math.min(align === "left" ? r.left : r.right - w, vw - w - 8));
+      setPos(
+        placement === "below"
+          ? { top: r.bottom + 6, left, width: w, maxHeight: vh - r.bottom - 14 }
+          : { bottom: vh - r.top + 6, left, width: w, maxHeight: r.top - 14 },
+      );
+    };
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [open, width, align, placement]);
   useEffect(() => {
-    if (open) ref.current?.querySelector<HTMLElement>("[role=menu] [role=menuitem], [role=menu] input")?.focus();
-  }, [open]);
+    if (open && pos) ref.current?.querySelector<HTMLElement>("[role=menu] [role=menuitem], [role=menu] input")?.focus({ preventScroll: true });
+  }, [open, pos !== null]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div ref={ref} style={{ position: "relative", display: "inline-flex" }}>
       {trigger({ open, toggle: () => setOpen((o) => !o), "aria-expanded": open, "aria-haspopup": "menu" })}
-      {open && (
+      {open && pos && (
         <div
           role="menu"
           aria-label={label}
           className="menu fade-in"
-          style={{ position: "absolute", [placement === "below" ? "top" : "bottom"]: "calc(100% + 6px)", [align]: 0, width }}
+          style={{ position: "fixed", ...pos, overflowY: "auto" }}
           onKeyDown={(e) => {
             const items = Array.from(ref.current?.querySelectorAll<HTMLElement>("[role=menuitem]:not([aria-disabled=true])") ?? []);
             const i = items.indexOf(document.activeElement as HTMLElement);

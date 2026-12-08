@@ -71,7 +71,7 @@ export function ProjectSidebar({ project }: { project: Project }) {
   ];
 
   return (
-    <aside aria-label="Project" style={{ width: 248, flex: "none", background: "var(--surface-1)", borderRight: "1px solid var(--line)", display: "flex", flexDirection: "column", padding: "14px 10px 12px", gap: 16, height: "100%", overflowY: "auto" }}>
+    <aside aria-label="Project" style={{ width: 248, flex: "none", background: "var(--surface-1)", borderRight: "1px solid var(--line)", display: "flex", flexDirection: "column", padding: "14px 10px 12px", gap: 16, height: "100%", overflowY: "auto", overflowX: "hidden" }}>
       <ProjectSelector current={project} />
       <div style={{ padding: "0 8px" }}>
         <div style={{ fontSize: 13, lineHeight: 1.4, color: "var(--text-2)" }}>{project.purpose}</div>
@@ -241,7 +241,7 @@ export function HomeSidebar() {
   const blocking = blockingCount(state);
   const att = openAttention(state).length;
   return (
-    <aside aria-label="Your work" style={{ width: 248, flex: "none", background: "var(--surface-1)", borderRight: "1px solid var(--line)", display: "flex", flexDirection: "column", padding: "14px 10px 12px", gap: 16, height: "100%", overflowY: "auto" }}>
+    <aside aria-label="Your work" style={{ width: 248, flex: "none", background: "var(--surface-1)", borderRight: "1px solid var(--line)", display: "flex", flexDirection: "column", padding: "14px 10px 12px", gap: 16, height: "100%", overflowY: "auto", overflowX: "hidden" }}>
       <ProjectSelector />
       <nav aria-label="Main" style={{ display: "flex", flexDirection: "column", gap: 1 }}>
         <NavLink to={R.home()} icon="home" label="Home" current={route.name === "home"} />
