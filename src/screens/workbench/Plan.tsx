@@ -9,7 +9,7 @@ import { Dialog, Menu, MenuItem, MenuSep } from "@/components/ui/overlay";
 import { AgentShape, CapMark, LocationTag, Participant } from "@/components/ui/primitives";
 import { personById } from "@/data/people";
 import type { Objective, PlanStep, Project } from "@/data/types";
-import { range } from "@/lib/format";
+import { plural, range } from "@/lib/format";
 import { R, useRouter } from "@/lib/router";
 import { agentName, useStore } from "@/state/store";
 
@@ -127,7 +127,7 @@ export function Plan({ p, o, onEdit }: { p: Project; o: Objective; onEdit: (pref
           )}
         </Menu>
         <span style={{ color: "var(--text-2)" }}>
-          {o.steps.length} steps · {o.phases.length} phases
+          {plural(o.steps.length, "step")} · {plural(o.phases.length, "phase")}
         </span>
         <span className="mo" style={{ color: "var(--text-2)" }}>est. {range(lo, hi)}</span>
         <span style={{ color: "var(--text-3)" }}>about {Math.max(1, Math.round(o.steps.length * 1.1))} working days</span>

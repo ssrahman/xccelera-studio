@@ -45,7 +45,7 @@ State lives in `localStorage` under `xccelera-prototype-state`. The avatar menu 
 
 | Area | In the prototype |
 | --- | --- |
-| Agents, runs, plans, critics | Simulated. A timer advances scripted steps; plans come from templates in `src/lib/compose.ts`. The prototype calls no model. |
+| Agents, runs, plans, critics | Simulated. A timer advances scripted steps; plans come from the `playbook` each capability manifest declares in `src/data/capabilities.ts`, and `src/lib/compose.ts` only orders and instantiates them. The prototype calls no model. |
 | Capability install, activation, upgrade | Simulated state changes. The prototype fetches no package. |
 | Connectors, MCP servers, sign-in | Simulated. It uses no credentials and makes no network calls. |
 | Exports, invitations, notifications, emails | Simulated. A toast says nothing was sent or written. |
@@ -56,6 +56,9 @@ State lives in `localStorage` under `xccelera-prototype-state`. The avatar menu 
 Controls whose effect is simulated carry a small "info" note in the UI.
 
 ## Known limitations
+
+- Table views a capability contributes (Sources, Evidence, Quality and the like) show seeded rows; they do not grow as new objectives run. Views bound to artifact types do.
+- Navigation does not yet filter entries by the viewer's permissions (Spec 6.3 step 4), so Act as shows the same menu.
 
 - One user per browser; Act as switches the persona instead of signing in.
 - Search in Ask or jump covers sample objects only; Ask answers are canned.

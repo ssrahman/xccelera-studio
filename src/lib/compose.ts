@@ -5,7 +5,7 @@
  */
 import { CAPABILITIES, capById } from "@/data/capabilities";
 import { ag, cloud, person, policy, step } from "@/data/build";
-import type { Agent, CapId, Capability, ContextItem, Criterion, Objective, ObjectiveQuestion, PlanStep, Project, WorkspaceInstall } from "@/data/types";
+import type { Agent, CapId, Capability, ContextItem, Criterion, Objective, ParticipantRef, PlanStep, PlaybookStep, Project, WorkspaceInstall } from "@/data/types";
 
 export interface CapMatch {
   cap: Capability;
@@ -68,50 +68,30 @@ export function codeFrom(name: string): string {
   return ((w[0]?.[0] ?? "N") + (w[1]?.[0] ?? w[0]?.[1] ?? "P")).toUpperCase();
 }
 
-const CRITERIA: Record<string, Criterion[]> = {
-  research: [
-    { id: "", text: "Every claim cites at least one independent source", kind: "measurable", state: "proposed" },
-    { id: "", text: "A short list of open risks and unknowns", kind: "qualitative", state: "proposed" },
-  ],
-  design: [{ id: "", text: "People can finish the main task in a usability test", kind: "measurable", state: "proposed" }],
-  software: [
-    { id: "", text: "All existing tests still pass", kind: "measurable", state: "proposed" },
-    { id: "", text: "No open high security findings", kind: "measurable", state: "proposed" },
-  ],
-  data: [{ id: "", text: "Every number states its method and sample size", kind: "measurable", state: "proposed" }],
-  legal: [{ id: "", text: "Counsel signs off the conclusion", kind: "qualitative", state: "proposed" }],
-  core: [{ id: "", text: "The owner accepts the deliverable", kind: "qualitative", state: "proposed" }],
-};
+/**
+ * Capabilities whose keywords match the objective, active in this project, in plan order: by the
+ * earliest phase their playbook contributes, then by activation order. When none match, the plan
+ * falls back to the Core Kit, so an objective unrelated to any factory never borrows a factory's
+ * criteria or steps.
+ */
+function matchedActive(text: string, project: Project): Capability[] {
+  return project.capabilities
+    .filter((c) => c.status === "active")
+    .map((c) => capById(c.capId))
+    .filter((cap) => cap.playbook && cap.kind !== "native" && scoreCap(cap, text) > 0)
+    .map((cap, i) => ({ cap, i, phase: Math.min(...(cap.playbook?.steps.map((x) => x.phase) ?? [9])) }))
+    .sort((x, y) => x.phase - y.phase || x.i - y.i)
+    .map((x) => x.cap);
+}
 
-const QUESTIONS: Record<string, ObjectiveQuestion> = {
-  research: {
-    text: "Which sources should count?",
-    options: ["Independent sources only", "Include vendor material, marked as claims", "Decide per claim"],
-    suggested: 1,
-    reason: "Suggested because vendor material is often the only source for pricing, and the evidence critic can mark it.",
-  },
-  software: {
-    text: "Should this go to production, or stop at staging?",
-    options: ["Stop at staging", "Production with approval", "Production at 10% first"],
-    suggested: 2,
-    reason: "Suggested because the project policy asks a maintainer for every production deploy, and a 10% rollout is easy to undo.",
-  },
-  design: {
-    text: "Prototype only, or prototype and a usability test?",
-    options: ["Prototype only", "Prototype and a usability test", "Decide after the brief"],
-    suggested: 1,
-    reason: "Suggested because the criteria include a usability measure.",
-  },
-};
+const corePlaybook = () => capById("core").playbook!;
 
 export function draftObjective(text: string, project: Project, installs: WorkspaceInstall[], accountableId: string, id: string, code: string): Objective {
   const matches = discover(text, project, installs);
-  const active = matches.filter((m) => m.tier === "active").map((m) => m.cap.id);
-  const crit: Criterion[] = [];
-  for (const c of active.length ? active : ["core"]) for (const k of CRITERIA[c] ?? []) crit.push({ ...k });
-  if (!crit.length) crit.push(...CRITERIA.core.map((c) => ({ ...c })));
-  crit.forEach((c, i) => (c.id = `c${i + 1}`));
-  const primary = active.find((c) => QUESTIONS[c]);
+  const matched = matchedActive(text, project);
+  const playbooks = matched.length ? matched.map((c) => c.playbook!) : [corePlaybook()];
+  const crit: Criterion[] = playbooks.flatMap((pb) => pb.criteria).map((c, i) => ({ ...c, id: `c${i + 1}`, state: "proposed" as const }));
+  const question = playbooks.find((pb) => pb.question)?.question;
   const ctx: ContextItem[] = [
     { id: "x1", label: "Project instructions", meta: "current", included: true },
     { id: "x2", label: "Decision log", meta: String(project.decisions.length), included: true },
@@ -129,7 +109,7 @@ export function draftObjective(text: string, project: Project, installs: Workspa
     accountableId,
     criteria: crit,
     context: ctx,
-    question: primary ? { ...QUESTIONS[primary] } : undefined,
+    question: question ? { ...question, options: [...question.options] } : undefined,
     planVersions: [],
     phases: [],
     steps: [],
@@ -139,7 +119,7 @@ export function draftObjective(text: string, project: Project, installs: Workspa
         id: "m2",
         from: { kind: "workbench" },
         at: "now",
-        text: `Drafted the objective and ${crit.length} success criteria from your message. ${active.length} active ${active.length === 1 ? "capability matches" : "capabilities match"}${matches.some((m) => m.tier !== "active") ? `; ${matches.filter((m) => m.tier !== "active").length} other could help but need someone's consent` : ""}. Nothing is planned until you say so.`,
+        text: `Drafted the objective and ${crit.length} success ${crit.length === 1 ? "criterion" : "criteria"} from your message. ${matched.length ? `${matched.length} active ${matched.length === 1 ? "capability matches" : "capabilities match"}` : "No active factory matches it, so the Core Kit plans it"}${matches.some((m) => m.tier !== "active") ? `; ${matches.filter((m) => m.tier !== "active").length} other could help but need someone's consent` : ""}. Nothing is planned until you say so.`,
         refs: [`Draft objective ${code}`, `Context, ${ctx.length} items`],
       },
     ],
@@ -153,63 +133,46 @@ export function draftObjective(text: string, project: Project, installs: Workspa
   };
 }
 
-/** Step templates per capability, in the order research informs design informs implementation. */
-function templates(capId: CapId, agents: Agent[], ownerId: string): Omit<PlanStep, "n" | "id">[] {
-  const has = (id: string) => agents.some((a) => a.id === id && a.status === "active");
-  const pick = (id: string, fallback: string) => (has(id) ? id : fallback);
-  switch (capId) {
-    case "research":
-      return [
-        step({ id: "", n: 0, phase: 0, title: "Gather and grade sources", workType: "research.analysis", capId, assignee: ag(pick("ss", "rl")), assigneeNote: "Source scouts, 3 in parallel", evaluators: [pick("cv", "ec")], estimate: [14, 22], risk: "low",
-          script: ["context|Context pack built from the bound source collections", "read|Searched 3 collections in parallel, found 64 sources", "read|Kept 23 sources, 14 primary", "artifact|Evidence table v1 saved"] }),
-        step({ id: "", n: 0, phase: 0, title: "Synthesize findings against the criteria", workType: "research.synthesis", capId, assignee: ag(pick("rl", "ku")), evaluators: [pick("ec", "pc")], estimate: [18, 30],
-          script: ["read|Read the evidence table, 23 rows", "artifact|Synthesis v1 saved: 4 findings, each cited", "critic|Evidence critic: no high findings"] }),
-      ];
-    case "design":
-      return [
-        step({ id: "", n: 0, phase: 1, title: "Write the brief from the evidence", workType: "design.brief", capId, assignee: ag(pick("dl", "ku")), evaluators: [pick("bc", "pc")], estimate: [18, 26],
-          script: ["read|Read the synthesis and decisions", "artifact|Brief v1 saved: 3 jobs, 6 requirements", "critic|Brief critic: every requirement traces to evidence"] }),
-        step({ id: "", n: 0, phase: 1, title: "Prototype the main flow", workType: "design.prototype", capId, assignee: ag(pick("dl", "ku")), evaluators: [pick("ax", "pc")], evaluatorNote: "accessibility critic", estimate: [50, 75], location: cloud(),
-          script: ["sandbox|Lease granted. Egress limited to the design system host", "tool|Called figma.export through the tool gateway", "artifact|Prototype v1 saved: 8 frames", "critic|Accessibility critic: 1 medium finding"] }),
-      ];
-    case "software":
-      return [
-        step({ id: "", n: 0, phase: 2, title: "Architecture note for the change", workType: "software.adr", capId, assignee: ag(pick("ar", "ku")), estimate: [10, 16],
-          script: ["read|Read the repositories and existing ADRs", "artifact|ADR draft saved"] }),
-        step({ id: "", n: 0, phase: 2, title: "Implement on a branch with tests", workType: "software.feature", capId, assignee: ag(pick("dv", "ku")), assigneeNote: "Developer team, 3", evaluators: [pick("qa", "pc"), pick("sc", "pc")], evaluatorNote: "QA, security critic", estimate: [90, 140], location: policy,
-          script: ["context|Context pack built: ADR, repositories, criteria", "tool|OpenCode: edited 7 files on a new branch", "tool|OpenCode: ran the test suite, all passed", "critic|Security critic: no high findings", "artifact|Change saved; pull request opened"] }),
-        step({ id: "", n: 0, phase: 2, title: "Release behind a staged rollout", workType: "software.release", capId, assignee: ag(pick("ra", "ku")), estimate: [6, 10], approval: "production deploy",
-          script: ["tool|Deployed to staging; smoke tests pass", "approval|Asked for a production deploy at 10%", "tool|Released to 10% of traffic"] }),
-      ];
-    case "data":
-      return [
-        step({ id: "", n: 0, phase: 0, title: "Profile the dataset", workType: "data.profile", capId, assignee: ag(pick("da", "ku")), estimate: [6, 10], script: ["read|Profiled 3 tables, 1.2M rows", "artifact|Profile v1 saved"] }),
-        step({ id: "", n: 0, phase: 1, title: "Analysis with a stated method", workType: "data.analysis", capId, assignee: ag(pick("da", "ku")), evaluators: [pick("st", "pc")], evaluatorNote: "statistics critic", estimate: [20, 34], script: ["read|Ran 4 queries, read only", "artifact|Analysis v1 saved", "critic|Statistics critic: method stated, sample sizes fine"] }),
-      ];
-    case "legal":
-      return [
-        step({ id: "", n: 0, phase: 0, title: "Read the documents and extract clauses", workType: "legal.review", capId, assignee: ag(pick("lr", "ku")), estimate: [10, 18], script: ["read|Read 3 documents", "artifact|Clause table saved"] }),
-      ];
-    default:
-      return [
-        step({ id: "", n: 0, phase: 0, title: "Break the objective into work", workType: "core.task", capId: "core", assignee: ag("pc"), estimate: [1, 2], script: ["read|Read the criteria and context", "artifact|4 work items proposed"] }),
-        step({ id: "", n: 0, phase: 1, title: "Draft the deliverable", workType: "core.document", capId: "core", assignee: ag("ku"), estimate: [6, 12], script: ["read|Read the context pack", "artifact|Draft v1 saved"] }),
-        step({ id: "", n: 0, phase: 1, title: "Owner review", workType: "core.review", capId: "core", assignee: person(ownerId), estimate: [0, 0], script: ["note|Waiting for the owner's review", "note|Owner reviewed the draft"] }),
-      ];
-  }
+/** Turns a playbook step into a plan step, picking the first preferred agent that is active. */
+function instantiate(capId: CapId, x: PlaybookStep, agents: Agent[], ownerId: string): Omit<PlanStep, "n" | "id"> {
+  const pick = (prefs: string[]): ParticipantRef => {
+    for (const id of prefs) {
+      if (id === "owner") return person(ownerId);
+      if (agents.some((a) => a.id === id && a.status === "active")) return ag(id);
+    }
+    return ag("ku");
+  };
+  return step({
+    id: "",
+    n: 0,
+    phase: x.phase,
+    title: x.title,
+    workType: x.workType,
+    capId,
+    assignee: pick(x.assignee),
+    assigneeNote: x.assigneeNote,
+    evaluators: (x.evaluators ?? []).map((prefs) => pick(prefs).id),
+    evaluatorNote: x.evaluatorNote,
+    estimate: x.estimate,
+    risk: x.risk,
+    location: x.location === "policy" ? policy : cloud(),
+    approval: x.approval,
+    script: x.script,
+  });
 }
 
+/** Every plan ends with the accountable person's review, because autonomy is supervised (project instruction 7). */
+const ownerReview = (ownerId: string, phase: number): Omit<PlanStep, "n" | "id"> =>
+  step({ id: "", n: 0, phase, title: "Owner review", workType: "core.review", capId: "core", assignee: person(ownerId), estimate: [0, 0], script: ["note|Waiting for the owner's review", "note|Owner reviewed the draft"] });
+
 export function generatePlan(o: Objective, project: Project, agents: Agent[]): Pick<Objective, "phases" | "steps" | "planVersions" | "budget"> {
-  const text = `${o.title} ${o.criteria.map((c) => c.text).join(" ")}`;
-  const active = project.capabilities.filter((c) => c.status === "active").map((c) => c.capId);
-  let caps = (["research", "design", "data", "legal", "software"] as CapId[]).filter((c) => active.includes(c) && scoreCap(capById(c), text) > 0);
-  if (!caps.length) caps = (["research", "design", "data", "legal", "software"] as CapId[]).filter((c) => active.includes(c)).slice(0, 1);
-  const order = caps.length ? caps : (["core"] as CapId[]);
-  const raw = order.flatMap((c) => templates(c, agents, o.accountableId));
-  if (order[0] !== "core") {
-    const last = Math.max(...raw.map((s) => s.phase));
-    raw.push(...templates("core", agents, o.accountableId).slice(2).map((s) => ({ ...s, phase: last })));
-  }
+  // Match on the objective alone: criteria were proposed from the same match, so reading them
+  // back in would only echo it.
+  const first = o.conversation.find((m) => m.from.kind === "person");
+  const matched = matchedActive(`${o.title} ${first?.text ?? ""}`, project);
+  const sources = matched.length ? matched.map((c) => ({ capId: c.id, steps: c.playbook!.steps })) : [{ capId: "core", steps: corePlaybook().steps }];
+  const raw = sources.flatMap((src) => src.steps.map((x) => instantiate(src.capId, x, agents, o.accountableId)));
+  raw.push(ownerReview(o.accountableId, Math.max(...raw.map((s) => s.phase))));
   const phaseNames = ["Understand", "Shape", "Build and deliver"];
   const usedPhases = Array.from(new Set(raw.map((s) => s.phase))).sort();
   const steps: PlanStep[] = raw.map((s, i) => ({

@@ -1,4 +1,4 @@
-import type { ActivityLine, Location, ParticipantRef, PlanStep, StepStatus, CapId } from "./types";
+import type { ActivityLine, Location, ParticipantRef, PlanStep, StepStatus } from "./types";
 
 export const person = (id: string): ParticipantRef => ({ kind: "person", id });
 export const ag = (id: string): ParticipantRef => ({ kind: "agent", id });
@@ -25,17 +25,3 @@ export function step(
 }
 
 export const line = (t: string, kind: ActivityLine["kind"], text: string, policyId?: string): ActivityLine => ({ t, kind, text, policy: policyId });
-
-export const capMarkerVar: Record<string, string> = {
-  software: "var(--cap-software)",
-  research: "var(--cap-research)",
-  design: "var(--cap-design)",
-  data: "var(--cap-data)",
-  legal: "var(--cap-legal)",
-  core: "var(--text-3)",
-};
-
-export const markerOf = (capId: CapId | "workspace"): string => {
-  if (capId === "workspace" || capId === "clinic-sms" || capId === "github" || capId === "opencode") return capMarkerVar.core;
-  return capMarkerVar[capId] ?? capMarkerVar.core;
-};

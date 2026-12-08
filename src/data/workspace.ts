@@ -65,10 +65,10 @@ export const ATTENTION: AttentionItem[] = [
 ];
 
 export const NOTIFICATIONS: NotifyItem[] = [
-  { id: "n1", text: "Research Factory 2.4 is available. It asks for one new egress domain, so it waits for an admin's consent.", at: "today" },
+  { id: "n1", text: "Research Factory 2.4 is available. It asks for one new egress domain, so it waits for an admin's consent.", at: "today", action: { label: "Review", route: "library-catalog-research" } },
   { id: "n2", text: "Ledger API v2 passed 80% of its monthly budget.", projectId: "ledger", at: "today" },
   { id: "n3", text: "Software Factory was activated in Clinic booking launch and added 5 views.", projectId: "clinic", at: "2 days ago" },
-  { id: "n4", text: "Linear needs you to sign in again. Read sync is paused.", at: "yesterday" },
+  { id: "n4", text: "Linear needs you to sign in again. Read sync is paused.", at: "yesterday", action: { label: "Sign in", route: "p-ledger-integrations-linear" } },
 ];
 
 export const AUDIT: AuditEntry[] = [
@@ -86,7 +86,7 @@ export const POLICIES: Policy[] = [
   { id: "P-00", name: "Preset: Supervised", desc: "Agents act; anything external, costly or irreversible asks first", mode: "enforced" },
   { id: "P-02", name: "P-02 Production deploys need a maintainer", desc: "Deploys to any production target", mode: "enforced" },
   { id: "P-07", name: "P-07 External messages need the owner", desc: "Email, Slack outside the workspace, public posts", mode: "enforced" },
-  { id: "P-05", name: "P-05 Dependency merges, batchable", desc: "Reversible, internal, low cost: batch approval allowed", mode: "enforced" },
+  { id: "P-05", name: "P-05 Dependency merges, batchable", desc: "Reversible, internal, low cost: batch approval, or delegation to a named agent with audit (UQ-05)", mode: "enforced" },
   { id: "P-11", name: "P-11 Auto-accept low-risk memory", desc: "Knowledge updates under 200 characters with a cited source", mode: "shadow", shadowNote: "Would have accepted 9 of 11 proposals this week, 0 later reverted" },
 ];
 
@@ -137,7 +137,7 @@ export const RUNS: Run[] = [
       line("11:02", "context", "Context pack built: brief v2, report v3, 3 accepted decisions, 12 knowledge entries."),
       line("11:03", "sandbox", "Lease granted. Egress limited to the design system host and the model gateway."),
       line("11:09", "artifact", "Prototype v5 saved: 7 screens, keyboard map for the slot grid."),
-      line("11:14", "tool", "Called figma.export through the tool gateway", "allowed by policy P-02"),
+      line("11:14", "tool", "Called figma.export through the tool gateway", "P-02"),
       line("11:21", "now", "Writing the cancel confirmation screen. Using icon plus text, so colour is not the only signal (finding F-32)."),
     ],
     trace: [

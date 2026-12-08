@@ -5,7 +5,7 @@
  */
 import { capById } from "@/data/capabilities";
 import { personById, WORKSPACES } from "@/data/people";
-import { capFromSlug } from "@/lib/nav";
+import { capFromSlug, navFromSlug } from "@/lib/nav";
 import { locationLabel } from "@/lib/format";
 import { R, useRouter, type Route } from "@/lib/router";
 import { blockingCount, liveRuns, openAttention, useStore, type State } from "@/state/store";
@@ -51,7 +51,7 @@ export function crumbs(route: Route, s: State): { label: string; to?: Route }[] 
       const out: { label: string; to?: Route }[] = [...base, { label: p.name, to: R.p(p.id) }];
       if (route.surface === "x") {
         const cap = capFromSlug(route.a);
-        const nav = cap ? capById(cap).nav.find((n) => n.id === route.b) : undefined;
+        const nav = cap ? navFromSlug(cap, route.b) : undefined;
         out.push({ label: cap ? capById(cap).name : "View" }, { label: nav?.label ?? "View" });
       } else if (route.surface === "workbench") {
         out.push({ label: "Workbench", to: R.wb(p.id) });

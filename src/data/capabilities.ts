@@ -39,6 +39,15 @@ export const CAPABILITIES: Capability[] = [
     entryPoints: ["Break down an objective", "Write a document", "Prepare a decision"],
     commands: ["Add a work item", "Record a decision", "Bind a resource"],
     requires: [],
+    playbook: {
+      criteria: [{ text: "The owner accepts the deliverable", kind: "qualitative" }],
+      steps: [
+        { phase: 0, title: "Outline the deliverable", workType: "core.document", assignee: ["ku"], estimate: [1, 2], script: ["read|Read the criteria and context", "artifact|Outline v1 saved"] },
+        { phase: 1, title: "Draft the deliverable", workType: "core.document", assignee: ["ku"], estimate: [6, 12], script: ["read|Read the context pack", "artifact|Draft v1 saved"] },
+        // The plan critic reviews and never authors, so its findings stay independent (Spec 9.7).
+        { phase: 1, title: "Review against the criteria", workType: "core.review", assignee: ["pc"], estimate: [1, 2], script: ["critic|Checked the draft against every criterion"] },
+      ],
+    },
     keywords: [],
     versions: [{ v: "native", date: "always", note: "Part of the platform" }],
   },
@@ -59,7 +68,7 @@ export const CAPABILITIES: Capability[] = [
       { id: "sources", label: "Sources", whenResource: "source-collection" },
       { id: "evidence", label: "Evidence" },
       { id: "hypotheses", label: "Hypotheses" },
-      { id: "reports", label: "Reports" },
+      { id: "reports", label: "Reports", artifactTypes: ["research.report"] },
     ],
     agentTemplates: ["Research lead", "Source scouts (team of 3)", "Evidence critic", "Citation validator"],
     workTypes: ["research.analysis", "research.synthesis", "research.usability_study", "research.interview", "research.report", "research.evidence_table"],
@@ -89,6 +98,24 @@ export const CAPABILITIES: Capability[] = [
     entryPoints: ["Competitive analysis", "Market sizing", "Usability study", "Literature review"],
     commands: ["Run workflow: Weekly source refresh", "Add a source collection", "New hypothesis"],
     requires: [{ kind: "source-collection", label: "a source collection" }],
+    playbook: {
+      criteria: [
+        { text: "Every claim cites at least one independent source", kind: "measurable" },
+        { text: "A short list of open risks and unknowns", kind: "qualitative" },
+      ],
+      question: {
+        text: "Which sources should count?",
+        options: ["Independent sources only", "Include vendor material, marked as claims", "Decide per claim"],
+        suggested: 1,
+        reason: "Suggested because vendor material is often the only source for pricing, and the evidence critic can mark it.",
+      },
+      steps: [
+        { phase: 0, title: "Gather and grade sources", workType: "research.analysis", assignee: ["ss", "rl"], assigneeNote: "Source scouts, 3 in parallel", evaluators: [["cv", "ec"]], estimate: [14, 22], risk: "low",
+          script: ["context|Context pack built from the bound source collections", "read|Searched 3 collections in parallel, found 64 sources", "read|Kept 23 sources, 14 primary", "artifact|Evidence table v1 saved"] },
+        { phase: 0, title: "Synthesize findings against the criteria", workType: "research.synthesis", assignee: ["rl", "ku"], evaluators: [["ec", "pc"]], estimate: [18, 30],
+          script: ["read|Read the evidence table, 23 rows", "artifact|Synthesis v1 saved: 4 findings, each cited", "critic|Evidence critic: no high findings"] },
+      ],
+    },
     keywords: ["research", "market", "size", "sizing", "competitor", "competitive", "compare", "vendors", "evidence", "interview", "survey", "study", "analysis", "analyze", "landscape", "why", "investigate", "launch", "strategy"],
     estimate: "About $100 to $150 per objective",
     versions: [
@@ -112,9 +139,9 @@ export const CAPABILITIES: Capability[] = [
     description:
       "Turns research into briefs, flows and working prototypes, and reviews them with an independent accessibility critic before anything ships.",
     nav: [
-      { id: "briefs", label: "Briefs" },
+      { id: "briefs", label: "Briefs", artifactTypes: ["design.brief"] },
       { id: "flows", label: "Flows" },
-      { id: "prototypes", label: "Prototypes" },
+      { id: "prototypes", label: "Prototypes", artifactTypes: ["design.prototype"] },
       { id: "design-reviews", label: "Design reviews" },
     ],
     agentTemplates: ["Design lead", "Brief critic", "Accessibility critic"],
@@ -143,6 +170,21 @@ export const CAPABILITIES: Capability[] = [
     entryPoints: ["Prototype a user flow", "Design review", "Usability test plan"],
     commands: ["New brief", "Start a design review"],
     requires: [],
+    playbook: {
+      criteria: [{ text: "People can finish the main task in a usability test", kind: "measurable" }],
+      question: {
+        text: "Prototype only, or prototype and a usability test?",
+        options: ["Prototype only", "Prototype and a usability test", "Decide after the brief"],
+        suggested: 1,
+        reason: "Suggested because the criteria include a usability measure.",
+      },
+      steps: [
+        { phase: 1, title: "Write the brief from the evidence", workType: "design.brief", assignee: ["dl", "ku"], evaluators: [["bc", "pc"]], estimate: [18, 26],
+          script: ["read|Read the synthesis and decisions", "artifact|Brief v1 saved: 3 jobs, 6 requirements", "critic|Brief critic: every requirement traces to evidence"] },
+        { phase: 1, title: "Prototype the main flow", workType: "design.prototype", assignee: ["dl", "ku"], evaluators: [["ax", "pc"]], evaluatorNote: "accessibility critic", estimate: [50, 75], location: "cloud",
+          script: ["sandbox|Lease granted. Egress limited to the design system host", "tool|Called figma.export through the tool gateway", "artifact|Prototype v1 saved: 8 frames", "critic|Accessibility critic: 1 medium finding"] },
+      ],
+    },
     keywords: ["design", "prototype", "flow", "ux", "ui", "screens", "usability", "experience", "brief", "accessibility", "booking flow"],
     estimate: "About $80 to $160 per objective",
     versions: [
@@ -165,9 +207,9 @@ export const CAPABILITIES: Capability[] = [
     description:
       "An architect, a developer team, a QA agent, a security critic and a release agent, with playbooks for endpoint changes, features and releases. Code runs in cloud sandboxes or on a local companion.",
     nav: [
-      { id: "architecture", label: "Architecture" },
+      { id: "architecture", label: "Architecture", artifactTypes: ["software.adr", "software.api_spec"] },
       { id: "repositories", label: "Repositories", whenResource: "repository" },
-      { id: "changes", label: "Changes", whenResource: "repository" },
+      { id: "changes", label: "Changes", whenResource: "repository", artifactTypes: ["software.change"] },
       { id: "quality", label: "Quality" },
       { id: "releases", label: "Releases", whenResource: "deploy-target" },
     ],
@@ -210,6 +252,25 @@ export const CAPABILITIES: Capability[] = [
       { kind: "repository", label: "at least one repository" },
       { kind: "deploy-target", label: "a deployment target" },
     ],
+    playbook: {
+      criteria: [
+        { text: "All existing tests still pass", kind: "measurable" },
+        { text: "No open high security findings", kind: "measurable" },
+      ],
+      question: {
+        text: "Should this go to production, or stop at staging?",
+        options: ["Stop at staging", "Production with approval", "Production at 10% first"],
+        suggested: 2,
+        reason: "Suggested because the project policy asks a maintainer for every production deploy, and a 10% rollout is easy to undo.",
+      },
+      steps: [
+        { phase: 2, title: "Architecture note for the change", workType: "software.adr", assignee: ["ar", "ku"], estimate: [10, 16], script: ["read|Read the repositories and existing ADRs", "artifact|ADR draft saved"] },
+        { phase: 2, title: "Implement on a branch with tests", workType: "software.feature", assignee: ["dv", "ku"], assigneeNote: "Developer team, 3", evaluators: [["qa", "pc"], ["sc", "pc"]], evaluatorNote: "QA, security critic", estimate: [90, 140], location: "policy",
+          script: ["context|Context pack built: ADR, repositories, criteria", "tool|OpenCode: edited 7 files on a new branch", "tool|OpenCode: ran the test suite, all passed", "critic|Security critic: no high findings", "artifact|Change saved; pull request opened"] },
+        { phase: 2, title: "Release behind a staged rollout", workType: "software.release", assignee: ["ra", "ku"], estimate: [6, 10], approval: "production deploy",
+          script: ["tool|Deployed to staging; smoke tests pass", "approval|Asked for a production deploy at 10%", "tool|Released to 10% of traffic"] },
+      ],
+    },
     keywords: ["build", "code", "api", "endpoint", "ship", "implement", "service", "deploy", "release", "bug", "fix", "app", "software", "web", "feature", "idempotent", "latency", "p95"],
     estimate: "About $300 to $600 per objective",
     versions: [
@@ -234,7 +295,7 @@ export const CAPABILITIES: Capability[] = [
     nav: [
       { id: "datasets", label: "Datasets", whenResource: "dataset" },
       { id: "pipelines", label: "Pipelines" },
-      { id: "analyses", label: "Analyses" },
+      { id: "analyses", label: "Analyses", artifactTypes: ["data.analysis"] },
     ],
     agentTemplates: ["Data analyst", "Pipeline engineer", "Statistics critic"],
     workTypes: ["data.analysis", "data.pipeline", "data.profile"],
@@ -256,6 +317,14 @@ export const CAPABILITIES: Capability[] = [
     entryPoints: ["Analyze a dataset", "Build a pipeline"],
     commands: ["Profile a dataset"],
     requires: [{ kind: "dataset", label: "a dataset" }],
+    playbook: {
+      criteria: [{ text: "Every number states its method and sample size", kind: "measurable" }],
+      steps: [
+        { phase: 0, title: "Profile the dataset", workType: "data.profile", assignee: ["da", "ku"], estimate: [6, 10], script: ["read|Profiled 3 tables, 1.2M rows", "artifact|Profile v1 saved"] },
+        { phase: 1, title: "Analysis with a stated method", workType: "data.analysis", assignee: ["da", "ku"], evaluators: [["st", "pc"]], evaluatorNote: "statistics critic", estimate: [20, 34],
+          script: ["read|Ran 4 queries, read only", "artifact|Analysis v1 saved", "critic|Statistics critic: method stated, sample sizes fine"] },
+      ],
+    },
     keywords: ["data", "dataset", "logs", "analyze", "measure", "metrics", "pipeline", "dashboard", "numbers"],
     estimate: "About $40 to $120 per objective",
     versions: [{ v: "0.9.2", date: "28 Oct", note: "Preview release" }],
@@ -295,6 +364,10 @@ export const CAPABILITIES: Capability[] = [
     entryPoints: ["Review a contract", "Check a policy"],
     commands: [],
     requires: [{ kind: "document-folder", label: "a document folder" }],
+    playbook: {
+      criteria: [{ text: "Counsel signs off the conclusion", kind: "qualitative" }],
+      steps: [{ phase: 0, title: "Read the documents and extract clauses", workType: "legal.review", assignee: ["lr", "ku"], estimate: [10, 18], script: ["read|Read 3 documents", "artifact|Clause table saved"] }],
+    },
     keywords: ["contract", "legal", "policy", "terms", "compliance", "vendor agreement", "dpa", "privacy"],
     estimate: "About $60 to $90 per contract",
     versions: [{ v: "1.0.3", date: "9 Nov", note: "Clause table export" }],

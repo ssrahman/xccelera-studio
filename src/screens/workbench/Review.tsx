@@ -143,9 +143,15 @@ export function Review({ p, o }: { p: Project; o: Objective }) {
             <ArtifactBody a={{ ...main, version: v ?? main.version, body: main.body.kind === "frames" ? { ...main.body, highlighted: o.findings.some((f) => f.id === "F-31" && isOpen(f.status)) ? 3 : undefined } : main.body }} />
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 12 }}>
               {main.relations.map((r) => (
-                <button key={r.label} type="button" className="chip" onClick={() => r.targetId && go(R.p(p.id, "artifacts", r.targetId))}>
-                  {r.kind} {r.label}
-                </button>
+                r.targetId ? (
+                  <button key={r.label} type="button" className="chip" onClick={() => go(R.p(p.id, "artifacts", r.targetId!))}>
+                    {r.kind} {r.label}
+                  </button>
+                ) : (
+                  <span key={r.label} className="chip">
+                    {r.kind} {r.label}
+                  </span>
+                )
               ))}
               <span className="chip">{main.ai}</span>
             </div>

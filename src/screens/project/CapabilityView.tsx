@@ -8,8 +8,8 @@ import { Icon } from "@/components/ui/Icon";
 import { Menu, MenuItem } from "@/components/ui/overlay";
 import { CapMark, Empty, Participant } from "@/components/ui/primitives";
 import { capById } from "@/data/capabilities";
-import type { Project, ViewData, ViewKind } from "@/data/types";
-import { capFromSlug, capSlug, kindSlug, resourceKindLabel, VIEW_ARTIFACT_TYPES } from "@/lib/nav";
+import type { Project, ViewData } from "@/data/types";
+import { capFromSlug, capSlug, kindSlug, navFromSlug, resourceKindLabel, viewKey } from "@/lib/nav";
 import { R, useRouter } from "@/lib/router";
 import { isActive, useStore } from "@/state/store";
 
@@ -19,10 +19,9 @@ export function CapabilityView({ project: p }: { project: Project }) {
   const { state, dispatch } = useStore();
   const { route, go } = useRouter();
   const capId = capFromSlug(route.name === "project" ? route.a : undefined);
-  const viewId = (route.name === "project" ? route.b : undefined) as ViewKind | undefined;
   if (!capId) return <Empty icon="cap" title="This view does not exist" action={<button type="button" className="btn" onClick={() => go(R.p(p.id))}>Back to the overview</button>} />;
   const cap = capById(capId);
-  const nav = cap.nav.find((n) => n.id === viewId);
+  const nav = navFromSlug(capId, route.name === "project" ? route.b : undefined);
   const kept = p.artifacts.filter((a) => a.capId === capId);
 
   if (!isActive(p, capId)) {
@@ -44,8 +43,8 @@ export function CapabilityView({ project: p }: { project: Project }) {
   if (!nav) return <Empty icon="cap" title="This view does not exist" action={<button type="button" className="btn" onClick={() => go(R.p(p.id))}>Back to the overview</button>} />;
 
   const needs = nav.whenResource && !p.resources.some((r) => r.kind === nav.whenResource) ? nav.whenResource : undefined;
-  const data = p.views[nav.id];
-  const types = VIEW_ARTIFACT_TYPES[nav.id];
+  const data = p.views[viewKey(capId, nav.id)];
+  const types = nav.artifactTypes;
   const artifacts = types ? p.artifacts.filter((a) => types.includes(a.type)) : [];
   const start = (text: string) => {
     const id = `ov${state.seq + 1}`;

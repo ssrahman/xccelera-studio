@@ -7,7 +7,7 @@
 import { useState } from "react";
 import { capById } from "@/data/capabilities";
 import type { Project } from "@/data/types";
-import { kindSlug, resolveNav, resourceKindLabel, markerVar } from "@/lib/nav";
+import { kindSlug, resolveNav, resourceKindLabel, markerVar, slug } from "@/lib/nav";
 import { R, useRouter, type Route } from "@/lib/router";
 import { blockingCount, liveRuns, openAttention, useStore, workspaceProjects } from "@/state/store";
 import { useUI } from "@/state/ui";
@@ -147,7 +147,7 @@ export function ProjectSidebar({ project }: { project: Project }) {
                   small
                   to={R.view(project.id, g.capId, e.id)}
                   label={e.label}
-                  current={r?.surface === "x" && r.a === g.capId && r.b === e.id}
+                  current={r?.surface === "x" && r.a === slug(g.capId) && r.b === slug(e.id)}
                   extra={
                     <>
                       {e.isNew && <span className="new-marker" title="New in this menu">new</span>}

@@ -9,8 +9,9 @@ import { capById } from "@/data/capabilities";
 import { PEOPLE, personById } from "@/data/people";
 import type { AttentionItem, Finding, Proposal } from "@/data/types";
 import { cx } from "@/lib/format";
+import { markerVar } from "@/lib/nav";
 import { R, useRouter } from "@/lib/router";
-import { agentName, useStore } from "@/state/store";
+import { agentName, canDelegateToAgent, useStore } from "@/state/store";
 import { Icon } from "./Icon";
 import { Menu, MenuItem, MenuLabel } from "./overlay";
 import { KV, Participant, Severity, SimNote } from "./primitives";
@@ -186,7 +187,21 @@ export function ApprovalCard({ item, compact, onDone }: { item: AttentionItem; c
                     {x.name}
                   </MenuItem>
                 ))}
-                {!item.lowRisk && <div style={{ padding: "6px 8px", fontSize: 11.5, color: "var(--text-3)" }}>External or irreversible approvals stay with people (UQ-05).</div>}
+                {canDelegateToAgent(item) ? (
+                  <>
+                    <MenuLabel>Agents, under P-05</MenuLabel>
+                    {state.agents
+                      .filter((x) => x.status === "active" && x.kind !== "team" && state.projects.find((pp) => pp.id === item.projectId)?.agentIds.includes(x.id) && !(item.requestedBy.kind === "agent" && item.requestedBy.id === x.id))
+                      .slice(0, 4)
+                      .map((x) => (
+                        <MenuItem key={x.id} icon="spark" onSelect={() => (close(), dispatch({ type: "approval", id: item.id, decision: "delegate", toAgent: x.id }), onDone?.())}>
+                          {x.name}
+                        </MenuItem>
+                      ))}
+                  </>
+                ) : (
+                  <div style={{ padding: "6px 8px", fontSize: 11.5, color: "var(--text-3)" }}>External or irreversible approvals stay with people (UQ-05).</div>
+                )}
               </>
             )}
           </Menu>
@@ -320,7 +335,7 @@ export function CapBadge({ capId }: { capId: string }) {
   const cap = capById(capId);
   return (
     <span className="chip">
-      <span style={{ width: 7, height: 7, borderRadius: 2, background: `var(--cap-${cap.marker === "core" ? "software" : cap.marker})`, display: cap.marker === "core" ? "none" : "inline-block" }} />
+      <span style={{ width: 7, height: 7, borderRadius: 2, background: markerVar(cap.marker), display: cap.marker === "core" ? "none" : "inline-block" }} />
       {cap.name}
     </span>
   );
