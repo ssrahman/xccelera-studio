@@ -94,7 +94,7 @@ function SignedOut() {
     <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
       <div className="pn" style={{ width: 380, padding: 28, display: "flex", flexDirection: "column", gap: 16, alignItems: "flex-start" }}>
         <Logo height={24} />
-        <div className="se" style={{ fontSize: 26, lineHeight: "32px" }}>You are signed out.</div>
+        <div className="se" style={{ fontSize: 22, lineHeight: "28px" }}>You are signed out.</div>
         <div style={{ color: "var(--text-2)" }}>Runs you started keep going in the cloud and anything that needs you waits in My Attention.</div>
         <button type="button" className="btn btn-primary btn-lg" onClick={() => ui.setSignedOut(false)} data-autofocus>
           <PersonAvatar id={me.id} size={20} />

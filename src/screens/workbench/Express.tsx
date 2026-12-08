@@ -26,7 +26,7 @@ export function NewObjective({ project: p }: { project: Project }) {
     <div className="scroll" style={{ flex: 1 }}>
       <div style={{ maxWidth: 760, padding: "40px 32px" }}>
         <div className="lb">New objective · {p.name}</div>
-        <h1 className="se" style={{ fontSize: 32, lineHeight: "38px", margin: "8px 0 14px" }}>What outcome should this objective deliver?</h1>
+        <h1 className="se" style={{ fontSize: 26, lineHeight: "32px", margin: "8px 0 14px" }}>What outcome should this objective deliver?</h1>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -45,7 +45,7 @@ export function NewObjective({ project: p }: { project: Project }) {
             onKeyDown={(e) => e.key === "Enter" && (e.metaKey || e.ctrlKey) && start(text)}
             placeholder="For example: let patients reschedule from the confirmation email"
             className="se"
-            style={{ width: "100%", border: 0, outline: 0, resize: "none", background: "transparent", color: "var(--text)", fontSize: 19, lineHeight: "26px" }}
+            style={{ width: "100%", border: 0, outline: 0, resize: "none", background: "transparent", color: "var(--text)", fontSize: 17, lineHeight: "21px" }}
           />
           <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
             <button type="button" className="btn btn-quiet" onClick={() => go(R.wb(p.id))}>Cancel</button>
@@ -95,7 +95,7 @@ export function Express({ p, o }: { p: Project; o: Objective }) {
             <span style={{ fontWeight: 600, flex: 1 }}>{q.answer === undefined ? "One question before planning" : "Answered before planning"}</span>
             <span className="mo hide-sm" style={{ color: "var(--text-3)" }}>intent: new objective · scope {q.answer === undefined ? "unclear" : "set"}</span>
           </div>
-          <div className="se" style={{ fontSize: 21, lineHeight: "27px", margin: "10px 0 12px" }}>{q.text}</div>
+          <div className="se" style={{ fontSize: 18, lineHeight: "22px", margin: "10px 0 12px" }}>{q.text}</div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} role="radiogroup" aria-label={q.text}>
             {q.options.map((op, i) => (
               <button

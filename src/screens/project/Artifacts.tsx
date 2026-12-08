@@ -35,7 +35,7 @@ function Viewer({ p, a }: { p: Project; a: Artifact }) {
                 <CapMark capId={a.capId} size={7} />
                 {a.type.replace(".", " ").replace("_", " ")} · version {a.version} of {a.versions.length}
               </div>
-              <h1 className="se" style={{ margin: "6px 0 10px", fontSize: 28, lineHeight: "32px" }}>{a.title}</h1>
+              <h1 className="se" style={{ margin: "6px 0 10px", fontSize: 24, lineHeight: "30px" }}>{a.title}</h1>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 <span className="chip" style={{ color: statusTone(a.status) }}>
                   {a.status === "accepted" && <Icon name="check" size={11} />}
@@ -252,7 +252,7 @@ export function Artifacts({ project: p }: { project: Project }) {
           <h1 style={{ margin: "0 0 14px", fontSize: 20, fontWeight: 600 }}>Decision log</h1>
           {p.decisions.map((d) => (
             <div key={d.id} style={{ padding: "10px 0", borderBottom: "1px solid var(--line)" }}>
-              <div className="se" style={{ fontSize: 18 }}>
+              <div className="se" style={{ fontSize: 16 }}>
                 <span className="mo" style={{ color: "var(--text-3)", fontSize: 12 }}>{d.id} </span>
                 {d.text}
               </div>

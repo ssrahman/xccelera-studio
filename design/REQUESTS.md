@@ -14,3 +14,4 @@ These are pieces the prototype builds that no canvas artboard draws yet. Each wa
 - Settings (avatar menu). Profile and preferences, Notifications, Execution environments, Shortcuts, Workspace (admins only).
 - Workspace library (sidebar Workspace section). Capability catalog and Agent library without a project in scope.
 - Signed-out screen and favicon. The favicon uses the logo mark on Graphite.
+- Type: Inter replaces Instrument Serif and Instrument Sans (all screens, owner decision 2026-12-08). Headings that used the serif "intent" voice are Inter 600 at about 85% of the drawn size, with -0.015em tracking; JetBrains Mono stays for machine data. Project purpose lines and run outcomes are Inter 400. The sidebar footer shows "v12" in place of "composition v12" so it fits beside the run counts in Inter; its tooltip keeps the full label.

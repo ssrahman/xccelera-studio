@@ -81,7 +81,7 @@ export function Home() {
         <div className="lb">
           {today} · {ws.name} · {projects.length} projects
         </div>
-        <h1 className="se" style={{ fontSize: 40, lineHeight: "46px", margin: "10px 0 16px" }}>What outcome are you after?</h1>
+        <h1 className="se" style={{ fontSize: 30, lineHeight: "38px", margin: "10px 0 16px" }}>What outcome are you after?</h1>
         <div className="pn" style={{ padding: "14px 16px 12px", background: "var(--surface-1)" }}>
           <label htmlFor="home-ask" className="sr-only">Describe an outcome, ask about a project, or jump to anything</label>
           <textarea
@@ -97,7 +97,7 @@ export function Home() {
             }}
             placeholder="Describe an outcome, ask about a project, or jump to anything"
             className="se"
-            style={{ width: "100%", border: 0, outline: 0, resize: "none", background: "transparent", color: "var(--text)", fontSize: 20, lineHeight: "28px" }}
+            style={{ width: "100%", border: 0, outline: 0, resize: "none", background: "transparent", color: "var(--text)", fontSize: 17, lineHeight: "22px" }}
           />
           <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", marginTop: 6 }}>
             <Menu
@@ -223,7 +223,7 @@ export function Home() {
                   const spent = o.steps.reduce((n, s) => n + s.spent, 0);
                   return (
                     <button key={`${p.id}-${o.id}`} type="button" onClick={() => go(R.wb(p.id, o.id))} className="pn card-row" style={{ padding: "14px 16px 12px", textAlign: "left", cursor: "pointer", display: "flex", flexDirection: "column", gap: 10 }}>
-                      <span className="se" style={{ fontSize: 20, lineHeight: "26px" }}>{o.title}</span>
+                      <span className="se" style={{ fontSize: 17, lineHeight: "22px" }}>{o.title}</span>
                       <span style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", fontSize: 12.5, color: "var(--text-2)" }}>
                         <span style={{ display: "inline-flex", gap: 3 }}>
                           {p.capabilities.filter((c) => c.status === "active" && c.capId !== "core").map((c) => (

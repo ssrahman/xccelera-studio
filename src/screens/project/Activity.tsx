@@ -125,7 +125,7 @@ function RunDetail({ p, r }: { p: Project; r: Run }) {
         />
       </div>
       <div style={{ padding: "12px 24px 20px", flex: 1 }}>
-        {level === "outcome" && <div className="se" style={{ fontSize: 20, lineHeight: "27px", maxWidth: 720 }}>{r.outcome}</div>}
+        {level === "outcome" && <div style={{ fontSize: 15, lineHeight: "22px", maxWidth: 720 }}>{r.outcome}</div>}
         {level === "progress" &&
           (o ? (
             <div>

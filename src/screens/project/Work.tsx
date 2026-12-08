@@ -355,7 +355,7 @@ export function Work({ project: p }: { project: Project }) {
               <section key={g.id} className="pn" style={{ marginBottom: 12, overflow: "hidden" }}>
                 <button type="button" aria-expanded={!collapsed[g.id]} onClick={() => setCollapsed({ ...collapsed, [g.id]: !collapsed[g.id] })} style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "12px 14px", border: 0, background: "var(--surface-1)", textAlign: "left", cursor: "pointer" }}>
                   <Icon name={collapsed[g.id] ? "right" : "chev"} size={13} style={{ color: "var(--text-3)" }} />
-                  <span className={g.serif ? "se" : undefined} style={{ fontSize: g.serif ? 18 : 13.5 }}>{g.title}</span>
+                  <span className={g.serif ? "se" : undefined} style={{ fontSize: g.serif ? 16 : 13.5 }}>{g.title}</span>
                   {g.code && <span className="mo" style={{ color: "var(--text-3)" }}>{g.code}</span>}
                   <span style={{ flex: 1 }} />
                   <span className="mo" style={{ color: "var(--text-3)" }}>
@@ -432,7 +432,7 @@ export function Work({ project: p }: { project: Project }) {
             <section className="pn" style={{ padding: 14 }}>
               {groups.map((g) => (
                 <div key={g.id} style={{ marginBottom: 14 }}>
-                  <div className={g.serif ? "se" : undefined} style={{ fontSize: g.serif ? 17 : 13, marginBottom: 6 }}>{g.title}</div>
+                  <div className={g.serif ? "se" : undefined} style={{ fontSize: g.serif ? 15 : 13, marginBottom: 6 }}>{g.title}</div>
                   {g.items.map((w, i) => {
                     const start = Math.max(0, i * 6 + w.dependsOn.length * 8);
                     const len = w.status === "done" ? 18 : w.status === "draft" ? 14 : 24;

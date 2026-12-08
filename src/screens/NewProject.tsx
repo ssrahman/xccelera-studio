@@ -275,7 +275,7 @@ export function NewProject() {
         <div className="scroll" style={{ flex: 1, padding: "8px 28px 20px" }} aria-live="polite">
           {!started && (
             <div style={{ maxWidth: 640, paddingTop: 20 }}>
-              <h1 className="se" style={{ fontSize: 32, lineHeight: "38px", margin: 0 }}>What should this project achieve?</h1>
+              <h1 className="se" style={{ fontSize: 26, lineHeight: "32px", margin: 0 }}>What should this project achieve?</h1>
               <p style={{ color: "var(--text-2)", marginTop: 10 }}>Describe the outcome in a sentence. I draft the project around it: objective, success criteria, the capabilities that fit, resources and a budget. Nothing is created until you confirm.</p>
               <div className="lb" style={{ marginTop: 24, marginBottom: 8 }}>Or start from a template</div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 8 }}>
@@ -352,7 +352,7 @@ export function NewProject() {
               </div>
               <div>
                 <label className="lb" htmlFor="np-obj" style={{ display: "block", marginBottom: 6 }}>Objective</label>
-                <textarea id="np-obj" className="se" rows={2} value={objective} onChange={(e) => setObjective(e.target.value)} style={{ width: "100%", background: "transparent", border: "1px solid transparent", borderRadius: 6, color: "var(--text)", fontSize: 20, lineHeight: "26px", resize: "vertical", padding: 0 }} />
+                <textarea id="np-obj" className="se" rows={2} value={objective} onChange={(e) => setObjective(e.target.value)} style={{ width: "100%", background: "transparent", border: "1px solid transparent", borderRadius: 6, color: "var(--text)", fontSize: 17, lineHeight: "24px", resize: "vertical", padding: 0 }} />
               </div>
               <div>
                 <div className="lb" style={{ marginBottom: 6 }}>Success criteria</div>

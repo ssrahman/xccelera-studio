@@ -250,7 +250,7 @@ export function CommandPalette() {
         {answer ? (
           <div style={{ padding: 16 }} aria-live="polite">
             <div className="lb">Answer</div>
-            <div className="se" style={{ fontSize: 18, margin: "4px 0 10px" }}>{answer.q}</div>
+            <div className="se" style={{ fontSize: 16, margin: "4px 0 10px" }}>{answer.q}</div>
             <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 6 }}>
               {answer.lines.map((l, i) => (
                 <li key={i}>

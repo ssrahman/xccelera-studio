@@ -42,7 +42,7 @@ function WorkflowDetail({ p, w }: { p: Project; w: Workflow }) {
           <div className="lb">
             Workflow · {p.name} · v{w.version} · from {capById(w.capId).name}
           </div>
-          <h1 className="se" style={{ margin: "6px 0 8px", fontSize: 26, lineHeight: "30px" }}>{w.name}</h1>
+          <h1 className="se" style={{ margin: "6px 0 8px", fontSize: 22, lineHeight: "28px" }}>{w.name}</h1>
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
             <span className="chip"><Icon name={triggerIcon(w.triggerKind)} size={11} />{w.trigger}</span>
             <span className="chip"><Icon name="dollar" size={11} />{w.budget}</span>

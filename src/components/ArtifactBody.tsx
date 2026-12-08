@@ -53,7 +53,7 @@ export function ArtifactBody({ a }: { a: Artifact }) {
       <article style={{ maxWidth: 720 }}>
         {b.sections.map((s) => (
           <section key={s.heading} style={{ marginBottom: 18 }}>
-            <h3 className="se" style={{ fontSize: 20, margin: "0 0 6px", fontWeight: 400 }}>{s.heading}</h3>
+            <h3 className="se" style={{ fontSize: 17, margin: "0 0 6px" }}>{s.heading}</h3>
             {s.paras.map((p, i) => (
               <p key={i} style={{ margin: "0 0 8px", color: "var(--text-2)", lineHeight: 1.6 }}>{p}</p>
             ))}
@@ -122,7 +122,7 @@ export function ArtifactBody({ a }: { a: Artifact }) {
       </section>
       <section>
         <div className="lb" style={{ marginBottom: 4 }}>Decision</div>
-        <p className="se" style={{ margin: 0, fontSize: 19, lineHeight: "26px" }}>{b.decision}</p>
+        <p className="se" style={{ margin: 0, fontSize: 17, lineHeight: "22px" }}>{b.decision}</p>
       </section>
       <section>
         <div className="lb" style={{ marginBottom: 4 }}>Consequences</div>

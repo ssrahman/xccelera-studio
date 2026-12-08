@@ -187,7 +187,7 @@ export function Dialog({
           <div style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: "16px 18px 10px" }}>
             <div style={{ flex: 1 }}>
               {eyebrow && <div className="lb">{eyebrow}</div>}
-              <h2 className="se" style={{ margin: eyebrow ? "4px 0 0" : 0, fontSize: 22, lineHeight: "28px" }}>{title}</h2>
+              <h2 className="se" style={{ margin: eyebrow ? "4px 0 0" : 0, fontSize: 19, lineHeight: "24px" }}>{title}</h2>
             </div>
             <button type="button" className="ibtn ibtn-sm" data-close aria-label="Close" onClick={onClose}>
               <Icon name="x" size={14} />

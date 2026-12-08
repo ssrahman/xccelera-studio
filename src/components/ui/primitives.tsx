@@ -327,7 +327,7 @@ export function PageHeader({ eyebrow, title, sub, actions }: { eyebrow?: ReactNo
     <header style={{ padding: "20px 28px 14px", display: "flex", alignItems: "flex-end", gap: 16, flexWrap: "wrap" }}>
       <div style={{ flex: 1, minWidth: 240 }}>
         {eyebrow && <div className="lb">{eyebrow}</div>}
-        <h1 className="se" style={{ margin: eyebrow ? "6px 0 0" : 0, fontSize: 28, lineHeight: "34px" }}>{title}</h1>
+        <h1 className="se" style={{ margin: eyebrow ? "6px 0 0" : 0, fontSize: 24, lineHeight: "30px" }}>{title}</h1>
         {sub && <div style={{ color: "var(--text-2)", marginTop: 6, maxWidth: 760 }}>{sub}</div>}
       </div>
       {actions && <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>{actions}</div>}

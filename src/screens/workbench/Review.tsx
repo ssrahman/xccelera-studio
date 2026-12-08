@@ -34,7 +34,7 @@ function DeliverBlock({ p, o, big }: { p: Project; o: Objective; big?: boolean }
         {crit.map((c) => (
           <div key={c.id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "8px 14px" }}>
             {c.state === "met" ? <Icon name="check" size={14} style={{ color: "var(--passed)" }} /> : <Dot hollow />}
-            <span className="se" style={{ flex: 1, fontSize: 17 }}>{c.text}</span>
+            <span className="se" style={{ flex: 1, fontSize: 15 }}>{c.text}</span>
             <span className="mo" style={{ color: "var(--text-3)", fontSize: 11 }}>{c.state === "met" ? c.measure ?? "met" : c.kind === "qualitative" ? c.judge ?? "a person judges" : "after release"}</span>
           </div>
         ))}

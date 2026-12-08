@@ -45,7 +45,7 @@ export function Overview({ project: p }: { project: Project }) {
               Project · owner {owner.name} · since {p.since}
             </div>
             <h1 style={{ margin: "8px 0 6px", fontSize: 22, fontWeight: 600 }}>{p.name}</h1>
-            <div className="se" style={{ fontSize: 22, lineHeight: "28px", color: "var(--text-2)" }}>{p.purpose}.</div>
+            <div style={{ fontSize: 16, lineHeight: "24px", color: "var(--text-2)" }}>{p.purpose}.</div>
           </div>
           <button type="button" className="btn btn-primary" onClick={() => go(R.wb(p.id, "new"))}>
             <Icon name="plus" />
@@ -61,7 +61,7 @@ export function Overview({ project: p }: { project: Project }) {
             return (
               <button key={o.id} type="button" onClick={() => go(R.wb(p.id, o.id))} className="card-row" style={{ width: "100%", display: "flex", alignItems: "center", gap: 14, padding: "13px 18px", border: 0, borderTop: i ? "1px solid var(--line)" : 0, background: "transparent", textAlign: "left", cursor: "pointer" }}>
                 {o.completed ? <Icon name="check" size={15} style={{ color: "var(--passed)" }} /> : o.stage === "express" ? <Dot hollow /> : <Dot tone={o.stage === "run" ? "run" : "wait"} />}
-                <span className="se" style={{ flex: 1, fontSize: 19, lineHeight: "24px" }}>{o.title}</span>
+                <span className="se" style={{ flex: 1, fontSize: 17, lineHeight: "22px" }}>{o.title}</span>
                 <span className="chip" style={{ color: o.completed ? "var(--passed)" : o.stage === "run" ? "var(--running)" : o.stage === "express" ? undefined : "var(--waiting)" }}>
                   {o.completed ? `Achieved · ${o.criteria.filter((c) => c.state !== "removed").length} of ${o.criteria.filter((c) => c.state !== "removed").length}` : o.stage === "run" ? `Run · ${done} of ${o.steps.length} steps` : o.status}
                 </span>
@@ -144,7 +144,7 @@ export function Overview({ project: p }: { project: Project }) {
             <h2 style={{ fontSize: 15, fontWeight: 600, margin: "0 0 10px" }}>Recent decisions</h2>
             {p.decisions.slice(0, 4).map((d) => (
               <button key={d.id} type="button" onClick={() => go(R.p(p.id, "artifacts", "decisions"))} className="card-row" style={{ width: "100%", display: "block", padding: "4px 4px 8px", border: 0, background: "transparent", textAlign: "left", cursor: "pointer", borderRadius: 4 }}>
-                <span className="se" style={{ fontSize: 16 }}>
+                <span className="se" style={{ fontSize: 15 }}>
                   <span className="mo" style={{ color: "var(--text-3)", fontSize: 11.5 }}>{d.id} </span>
                   {d.text}
                 </span>

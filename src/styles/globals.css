@@ -26,8 +26,8 @@
   --color-ds: var(--cap-design);
   --color-dt: var(--cap-data);
   --color-lg: var(--cap-legal);
-  --font-sans: "Instrument Sans", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --shadow-float: var(--shadow);
 }
@@ -78,11 +78,11 @@ body {
 }
 
 @layer components {
-  /* Three voices */
+  /* Two families: Inter for headings (.se, semibold) and interface, JetBrains Mono for machine data. */
   .se {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.005em;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
   .mo {
     font-family: var(--font-mono);

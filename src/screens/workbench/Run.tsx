@@ -113,7 +113,7 @@ export function Run({ p, o, onRedirect }: { p: Project; o: Objective; onRedirect
 
       {level === "outcome" && (
         <section className="pn" style={{ padding: "18px 20px" }}>
-          <div className="se" style={{ fontSize: 22, lineHeight: "28px" }}>
+          <div className="se" style={{ fontSize: 19, lineHeight: "24px" }}>
             {done} of {o.steps.length} steps are done. {live.length ? `${live.map((s) => `${agentName(state, s.assignee)} is on step ${s.n}`).join("; ")}.` : "Nothing is running right now."}
           </div>
           <ul style={{ margin: "14px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 6 }}>

@@ -96,7 +96,7 @@ function Header({ p, o }: { p: Project; o: Objective }) {
           )}
         </Menu>
       </div>
-      <h1 className="se" style={{ margin: "6px 0 0", fontSize: 28, lineHeight: "34px" }}>{o.title}</h1>
+      <h1 className="se" style={{ margin: "6px 0 0", fontSize: 24, lineHeight: "30px" }}>{o.title}</h1>
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 12, fontSize: 12 }}>
         {o.criteria.filter((c) => c.state !== "removed").map((c) => (
           <button

@@ -74,7 +74,7 @@ export function ProjectSidebar({ project }: { project: Project }) {
     <aside aria-label="Project" style={{ width: 248, flex: "none", background: "var(--surface-1)", borderRight: "1px solid var(--line)", display: "flex", flexDirection: "column", padding: "14px 10px 12px", gap: 16, height: "100%", overflowY: "auto" }}>
       <ProjectSelector current={project} />
       <div style={{ padding: "0 8px" }}>
-        <div className="se" style={{ fontSize: 16, lineHeight: 1.22, color: "var(--text-2)" }}>{project.purpose}</div>
+        <div style={{ fontSize: 13, lineHeight: 1.4, color: "var(--text-2)" }}>{project.purpose}</div>
         <div style={{ marginTop: 10 }}>
           <Meter spent={project.budget.spent} reserved={project.budget.reserved} limit={project.budget.limit} label={`Budget: ${objective?.code ?? "project"}`} />
         </div>
@@ -213,7 +213,7 @@ export function ProjectSidebar({ project }: { project: Project }) {
         </div>
       )}
 
-      <button type="button" onClick={() => go(R.p(project.id, "activity"))} style={{ marginTop: "auto", padding: "10px 8px 0", borderTop: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "var(--text-2)", background: "none", borderLeft: 0, borderRight: 0, borderBottom: 0, cursor: "pointer", textAlign: "left" }}>
+      <button type="button" onClick={() => go(R.p(project.id, "activity"))} style={{ marginTop: "auto", padding: "10px 8px 0", borderTop: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--text-2)", background: "none", borderLeft: 0, borderRight: 0, borderBottom: 0, cursor: "pointer", textAlign: "left", whiteSpace: "nowrap" }}>
         <Dot tone={live.length ? "run" : "idle"} />
         {live.length} running
         <span style={{ display: "inline-flex", gap: 3, alignItems: "center", color: "var(--text-3)" }}>
@@ -224,8 +224,8 @@ export function ProjectSidebar({ project }: { project: Project }) {
           <Icon name="laptop" size={13} />
           {localN}
         </span>
-        <span className="mo" style={{ marginLeft: "auto", color: "var(--text-3)", fontSize: 10.5 }} title="Composition version: every activation, binding or upgrade bumps it">
-          composition v{project.composition}
+        <span className="mo" style={{ marginLeft: "auto", color: "var(--text-3)", fontSize: 10.5 }} title="Composition version: every activation, binding or upgrade bumps it" aria-label={`Composition version ${project.composition}`}>
+          v{project.composition}
         </span>
       </button>
     </aside>
