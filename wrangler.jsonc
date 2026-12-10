@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "xccelera-studio",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "xccelera-studio" }],
+  "observability": { "enabled": true },
+  // Workers Builds publishes every non-production branch with `npx wrangler preview`, which
+  // needs this block. Previews get no service bindings by default; OpenNext only uses
+  // WORKER_SELF_REFERENCE for on-demand revalidation, which this prototype never does.
+  "previews": {}
+  // Domains, if any, live in the dashboard. No routes are declared here.
+}

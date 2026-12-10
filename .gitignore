@@ -7,3 +7,6 @@ next-env.d.ts
 .DS_Store
 __pycache__/
 .env*
+.open-next/
+.wrangler/
+.dev.vars*
