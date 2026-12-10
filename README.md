@@ -16,6 +16,34 @@ npm run preview:build  # preview-dist/index.html, one self-contained page
 
 State lives in `localStorage` under `xccelera-prototype-state`. The avatar menu has **Reset sample data**, **Act as** (Nadia Haddad, project owner, or Tomás Reyes, workspace admin) and an agent speed switch (Paused, Live, Fast).
 
+## Deploying
+
+The prototype runs as one Cloudflare Worker, `xccelera-studio`, which Workers Builds deploys from GitHub. Production builds from the `prod` branch. Every other branch builds as a Worker Preview of the same Worker, so `main` is staging.
+
+| | Production (the link you share) | Staging (preview of `main`) |
+| --- | --- | --- |
+| Git branch | `prod` | `main` (other branches get their own preview) |
+| URL | `xccelera-studio.<account>.workers.dev` | `main-xccelera-studio.<account>.workers.dev` |
+| Dashboard settings | Settings > Builds > Production | Settings > Builds > Previews Base, and each preview's own Settings |
+| Build command | `npm run build:cloudflare` | `npm run build:cloudflare:staging` |
+| Deploy / preview command | `npx opennextjs-cloudflare deploy` | `npx wrangler preview` |
+| Build token | created for this Worker in the import form | the same token |
+
+The repository has no GitHub Actions workflow. Work lands on `main` and shows up on staging; `git push origin main:prod` releases whatever is on `main` to production. Both build commands run `npm run typecheck` first, so a type error stops the deploy. The staging build also runs `opennextjs-cloudflare populateCache local`, because `npx wrangler preview` uploads the assets without copying the prerendered pages into them.
+
+Both links are public, but the product is unannounced, so nothing should be indexed. Every page carries `noindex, nofollow` and `robots.txt` disallows every crawler, on production and staging alike.
+
+Set it up in the Cloudflare dashboard (save each change on the "Unsaved changes" bar, then reload to confirm):
+
+1. Create `prod` from `main` if it does not exist: `git push origin main:prod`.
+2. Workers and Pages > Create > Import a repository > `ssrahman/xccelera-studio`. Project name `xccelera-studio`, which must match `name` in `wrangler.jsonc`. Build command `npm run build:cloudflare`, deploy command `npx opennextjs-cloudflare deploy`, preview command `npx wrangler preview`, preview builds on, Cloudflare Access off. Under Advanced, create a new API token for this Worker rather than reusing one. The first build runs from `main` as production.
+3. Settings > Builds > Production: production branch `prod`, and check the API token.
+4. Settings > Builds > Previews Base: build command `npm run build:cloudflare:staging`, preview command `npx wrangler preview`, the same API token. Do this before pushing to `main` again. Previews Base only seeds previews created afterwards, and each preview keeps its own build settings (fix an existing one under its own Settings > Builds, then retry its build).
+5. Settings > Build > Build watch paths: include `*`, exclude `design/*`.
+6. Push to `main` and open the `main` preview.
+
+The `previews` block in `wrangler.jsonc` is empty on purpose: `npx wrangler preview` refuses to run without it. A manual deploy from a laptop still works after `npx wrangler login`: `npm run deploy` for production, `npm run deploy:staging` for the `main` preview. `npm run preview` serves the Worker build locally.
+
 ## Where to start
 
 | Try | Go to |

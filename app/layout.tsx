@@ -4,6 +4,8 @@ import "../src/styles/globals.css";
 export const metadata: Metadata = {
   title: "Xccelera Studio prototype",
   description: "Interactive prototype of Xccelera Studio. All data and agent activity are simulated.",
+  // The product is unannounced: no deployment of this prototype may be indexed.
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
